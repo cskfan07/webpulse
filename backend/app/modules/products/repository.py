@@ -1,15 +1,22 @@
-from .schemas import Product
+from sqlalchemy import select
+from sqlalchemy.orm import Session, joinedload
+from .models import ProductRecord
 
-# Seed catalog only. Database persistence belongs to the next development task.
-_SEED = (
-    ("laptop", "PulseBook Pro", "Laptops", "14-inch everyday performance laptop", 54999),
-    ("headphones", "Sonic Wireless", "Audio", "Comfortable wireless over-ear headphones", 3499),
-    ("monitor", "Vision 27", "Displays", "27-inch productivity monitor", 12999),
-    ("keyboard", "Type Mechanical", "Accessories", "Compact mechanical keyboard", 2799),
-)
 
-def list_products() -> list[Product]:
-    return [Product(id=key, name=name, category=category, description=description,
-                    price_inr=price, high_image=f"/media/{key}-high.webp",
-                    low_image=f"/media/{key}-low.webp")
-            for key, name, category, description, price in _SEED]
+def list_products(session: Session) -> list[ProductRecord]:
+    statement = (
+        select(ProductRecord)
+        .options(joinedload(ProductRecord.category))
+        .where(ProductRecord.is_active.is_(True))
+        .order_by(ProductRecord.sort_order, ProductRecord.id)
+    )
+    return list(session.scalars(statement))
+
+
+def find_product(session: Session, product_id: str) -> ProductRecord | None:
+    statement = (
+        select(ProductRecord)
+        .options(joinedload(ProductRecord.category))
+        .where(ProductRecord.id == product_id, ProductRecord.is_active.is_(True))
+    )
+    return session.scalar(statement)

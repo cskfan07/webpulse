@@ -2,7 +2,7 @@
 
 - `frontend`: React storefront, feature components, data services, engine hook. It consumes the SDK but does not implement the risk algorithm.
 - `packages/webpulse-core`: framework-independent TypeScript. `NetworkMonitor` emits samples, `predictNetwork` evaluates them, `planResources` proposes image quality, `OptimizationController` gates the proposal, `WebPulse` publishes snapshots.
-- `backend`: FastAPI, product router → service → seed repository; separate network probe router. Media files have two WebP resolutions. Database is deferred.
+- `backend`: FastAPI, product router → service → SQLAlchemy repository → database; separate network probe router. Media files have two WebP resolutions. Alembic manages the database schema; SQLite is the local default and PostgreSQL is configurable. Customer, cart and order schemas are foundation only, not implemented workflows. Database health is separate from the low-overhead network probe.
 
 ## Flow
 
