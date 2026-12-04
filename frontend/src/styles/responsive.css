@@ -1,0 +1,64 @@
+@media(max-width:850px) {
+  .header nav {
+    display:none;
+  }
+  .product-grid,.metrics {
+    grid-template-columns:repeat(2,1fr);
+  }
+  .hero {
+    padding:30px;
+  }
+  .decision {
+    flex-wrap:wrap;
+  }
+}
+
+@media(max-width:540px) {
+  .header-inner {
+    padding:12px;
+    gap:8px;
+  }
+  .brand {
+    font-size:1.1rem;
+  }
+  .optimization-switch {
+    padding:6px;
+    font-size:.72rem;
+  }
+  .container {
+    padding:14px;
+  }
+  .hero {
+    grid-template-columns:1fr;
+    padding:25px;
+  }
+  .hero-visual {
+    display:none;
+  }
+  .section-heading {
+    align-items:flex-start;
+    flex-wrap:wrap;
+  }
+  .product-grid {
+    gap:9px;
+  }
+  .product-body {
+    padding:11px;
+  }
+  .engine-panel {
+    padding:15px;
+  }
+  .metrics strong {
+    font-size:1rem;
+  }
+}
+
+@media(prefers-reduced-motion:reduce) {
+  html {
+    scroll-behavior:auto;
+  }
+  .switch-track span {
+    transition:none;
+  }
+}
+

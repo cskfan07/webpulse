@@ -1,0 +1,59 @@
+.catalog {
+  margin-top:34px;
+}
+
+.section-heading input {
+  border:1px solid #d2ded6;
+  border-radius:8px;
+  padding:10px 14px;
+  max-width:100%;
+  background:white;
+}
+
+.product-grid {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:16px;
+}
+
+.product-card {
+  border:1px solid #dce4de;
+  border-radius:13px;
+  background:#fff;
+  overflow:hidden;
+}
+
+.product-image {
+  background:#e9efea;
+  aspect-ratio:8/5;
+}
+
+.product-image img {
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  display:block;
+}
+
+.product-body {
+  padding:15px;
+}
+
+.product-body h3 {
+  font-size:1.05rem;
+  margin:8px 0;
+}
+
+.product-body p {
+  font-size:.8rem;
+  color:#687a73;
+  min-height:42px;
+  line-height:1.5;
+}
+
+.product-body strong {
+  display:block;
+  margin-top:10px;
+  font-size:1.1rem;
+}
+
