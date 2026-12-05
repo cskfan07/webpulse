@@ -4,29 +4,38 @@ import type { ProductDetails } from './product.types';
 import { AdaptiveImage } from '../resources/AdaptiveImage';
 import { publicMediaManager } from '../resources/publicMediaManager';
 import { videoPreviewMetrics } from '../video/videoMetrics';
-import { autoplayDecision } from '../video/videoPolicy';
+import { autoplayDecision, previewControl } from '../video/videoPolicy';
 import { VideoPlayer } from '../video/ProductVideo';
 import { selectImagePath } from './mediaPolicy';
-import { adjacentMedia, galleryIndex, galleryMedia } from './galleryMedia';
+import { adjacentMedia, galleryIndex, galleryMedia, type GalleryItem } from './galleryMedia';
 
-export type PreviewVisit = {consumed:boolean; deadline?:number};
+export type PreviewVisit = {consumed:boolean};
 export function ProductGallery({ product, quality, snapshot, allowAutoplay, previewVisit }: { product: ProductDetails; quality: ImageQuality; snapshot: EngineSnapshot; allowAutoplay: boolean; previewVisit: PreviewVisit }) {
   const items = useMemo(() => galleryMedia(product), [product]);
   const [selected, setSelected] = useState(items[0].id);
   const [opened, setOpened] = useState<string | null>(null);
-  const galleryRef = useRef<HTMLElement>(null);
+  const galleryRef = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState(false);
-  const [autoAvailable, setAutoAvailable] = useState(!previewVisit.consumed);
-  function consumePreview(){previewVisit.consumed=true;setAutoAvailable(false);}
+  const firstClip = items.find(media=>media.kind==='video');
+  const [autoTarget, setAutoTarget] = useState<string | null>(()=>previewVisit.consumed ? null : firstClip?.id ?? null);
+  function consumePreview(){previewVisit.consumed=true;setAutoTarget(null);}
   const [startKind, setStartKind] = useState<'automatic'|'manual'|null>(null);
   const [, updateContext] = useState(0);
-  const firstClip = items.find(media=>media.kind==='video');
   const context = () => ({online:navigator.onLine, visible:allowAutoplay && inView && !document.hidden,
     reducedMotion:window.matchMedia('(prefers-reduced-motion: reduce)').matches,
     saveData:Boolean((navigator as Navigator & {connection?:{saveData?:boolean}}).connection?.saveData)});
-  const decision = firstClip ? autoplayDecision(snapshot,firstClip.manifest,Date.now(),context()) : {allowed:false,reason:'No video available'};
-  const eligible = decision.allowed;
-  const latest = useRef({snapshot, context, firstClip, autoAvailable}); latest.current={snapshot,context,firstClip,autoAvailable};
+  const index = galleryIndex(items, selected);
+  const item = items[index];
+  const candidate = items.find((media): media is Extract<GalleryItem,{kind:'video'}>=>media.kind==='video' && media.id===autoTarget);
+  const previewClip = item.kind==='video' ? item : firstClip;
+  const previewContext = context();
+  const decision = previewClip ? autoplayDecision(snapshot,previewClip.manifest,Date.now(),previewContext) : {allowed:false,reason:'No video available'};
+  // Do not flash a Watch button for a healthy connection while the visibility observer starts.
+  const networkEligible = previewClip ? autoplayDecision(snapshot,previewClip.manifest,Date.now(),{...previewContext,visible:true}).allowed : false;
+  const pending = Boolean(candidate && candidate.id===previewClip?.id);
+  const eligible = pending && decision.allowed;
+  const control = previewControl(Boolean(previewClip), networkEligible, pending, item.kind==='video');
+  const latest = useRef({snapshot, context, candidate}); latest.current={snapshot,context,candidate};
   useEffect(()=>{
     if (!galleryRef.current || typeof IntersectionObserver==='undefined') return;
     const observer = new IntersectionObserver(entries=>setInView(entries[0]?.isIntersecting && entries[0].intersectionRatio>=0.35),{threshold:[0,.35]});
@@ -43,32 +52,35 @@ export function ProductGallery({ product, quality, snapshot, allowAutoplay, prev
   },[]);
   useEffect(()=>()=>videoPreviewMetrics.publish('No product gallery open'),[]);
   useEffect(()=>{
-    videoPreviewMetrics.publish(opened ? (startKind==='automatic'?'Muted preview started on stable connection':'Playback requested from gallery') : !firstClip?'No video available':!autoAvailable?'Manual playback available · preview window ended or user took control':decision.reason);
-  },[opened,startKind,firstClip,autoAvailable,decision.reason]);
-  // A bounded one-shot preview: no late takeover of a customer's gallery, no oscillation on network changes.
-  useEffect(()=>{previewVisit.deadline ??= Date.now()+12000;const timer=setTimeout(consumePreview,Math.max(0,previewVisit.deadline-Date.now())); return ()=>clearTimeout(timer);},[previewVisit]);
+    videoPreviewMetrics.publish(opened ? (startKind==='automatic'?'Muted preview started on stable connection':'Playback requested from gallery') : !previewClip?'No video available':!candidate?'Gallery under user control':decision.reason);
+  },[opened,startKind,previewClip,candidate,decision.reason]);
+  // One automatic preview per untouched visit, or per explicitly selected clip.
+  // Recovery can admit a preview later; user navigation and close always take precedence.
   useEffect(()=>{
-    if (!eligible || !autoAvailable || opened || !firstClip) return;
+    if (!eligible || opened || !candidate) return;
+    const targetId=candidate.id;
     const timer=setTimeout(()=>{
       const current=latest.current;
-      if (previewVisit.consumed || (previewVisit.deadline ?? 0)<=Date.now() || !current.autoAvailable || !current.firstClip || !autoplayDecision(current.snapshot,current.firstClip.manifest,Date.now(),current.context()).allowed) return;
-      consumePreview(); setStartKind('automatic'); setSelected(current.firstClip.id); setOpened(current.firstClip.id);
+      if (!current.candidate || current.candidate.id!==targetId || !autoplayDecision(current.snapshot,current.candidate.manifest,Date.now(),current.context()).allowed) return;
+      consumePreview(); setStartKind('automatic'); setSelected(targetId); setOpened(targetId);
     },1500);
     return ()=>clearTimeout(timer);
-  },[eligible, autoAvailable, opened, firstClip?.id, previewVisit]);
-  const index = galleryIndex(items, selected);
-  const item = items[index];
+  },[eligible, opened, candidate?.id, previewVisit]);
   const view = item.kind === 'image' ? item.view : undefined;
   const variant = view?.[quality];
   const path = selectImagePath(product, quality, view);
   const playingClip = item.kind === 'video' && opened === item.id;
   function select(id: string) {
+    if (id === item.id) { if(item.kind==='image') consumePreview(); return; }
     consumePreview();
-    if (id === item.id) return;
     const target=items.find(media=>media.id===id);
-    setStartKind('manual');
-    setOpened(target?.kind==='video' && autoplayDecision(snapshot,target.manifest,Date.now(),context()).allowed ? id : null);
+    setOpened(null);
     setSelected(id);
+    if (target?.kind==='video') {
+      if (autoplayDecision(snapshot,target.manifest,Date.now(),context()).allowed) {
+        setStartKind('automatic'); setOpened(id);
+      } else setAutoTarget(id);
+    }
   }
   function move(direction: -1 | 1) {
     const next = adjacentMedia(items, selected, direction);
@@ -85,19 +97,19 @@ export function ProductGallery({ product, quality, snapshot, allowAutoplay, prev
     })) : []);
     return () => publicMediaManager.setContext(owner, []);
   }, [product, item.kind, view?.id]);
-  return <section ref={galleryRef} className="detail-gallery" aria-label="Product media gallery">
-    <div className="gallery-main">
+  return <section className="detail-gallery" aria-label="Product media gallery">
+    <div ref={galleryRef} className="gallery-main">
       {item.kind === 'image' ? <div className="detail-image">
         <AdaptiveImage path={path} optimized={quality === 'low'} alt={`${product.name} — ${view?.label ?? 'product image'}`}
           width={variant?.width ?? 960} height={variant?.height ?? 600} decoding="async" />
       </div> : <div className="product-video gallery-clip">
         {playingClip ? <VideoPlayer key={item.id} product={product.id} manifest={item.manifest} snapshot={snapshot} onClose={()=>{consumePreview();setOpened(null);}}/>
           : <div className="gallery-video-placeholder">
-            <span className="gallery-play-symbol" aria-hidden="true">▶</span>
+            {control!=='preparing' && <span className="gallery-play-symbol" aria-hidden="true">▶</span>}
             <strong>{item.label}</strong>
             <p>{item.manifest.illustration ? 'Animated product illustration, not live camera footage.' : 'Product media clip.'}</p>
             <p>{item.manifest.duration}s · {item.manifest.high.mime.includes('mp4a.40.2')?'Audio available (starts muted)':'Silent'}</p>
-            <button className="secondary-button" type="button" onClick={()=>{consumePreview();setStartKind('manual');setOpened(item.id);}}>Watch video</button>
+            {control==='preparing' ? <p role="status">{eligible ? 'Starting video…' : 'Preview ready'}</p> : <button className="secondary-button" type="button" onClick={()=>{consumePreview();setStartKind('manual');setOpened(item.id);}}>Watch video</button>}
           </div>}
       </div>}
     </div>
@@ -114,7 +126,9 @@ export function ProductGallery({ product, quality, snapshot, allowAutoplay, prev
         <span className="media-thumbnail-label">{media.label}</span>
       </button>)}
     </div>
-    {item.kind==='image' && firstClip && <div className="gallery-preview-action"><button type="button" className="secondary-button" onClick={()=>{consumePreview();setStartKind('manual');setSelected(firstClip.id);setOpened(firstClip.id);}}>Watch product video</button></div>}
+    {item.kind==='image' && firstClip && control!=='none' && <div className="gallery-preview-action">
+      {control==='preparing' ? <p role="status" className="video-status">{eligible ? 'Starting video…' : 'Preview ready'}</p> : <button type="button" className="secondary-button" onClick={()=>{consumePreview();setStartKind('manual');setSelected(firstClip.id);setOpened(firstClip.id);}}>Watch product video</button>}
+    </div>}
 
   </section>;
 }

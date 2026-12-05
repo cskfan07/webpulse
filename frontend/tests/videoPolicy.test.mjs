@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { readFileSync } from 'node:fs';
-import { videoPolicy, needsFragment, validVideoAsset, autoplayDecision } from '../dist-tests/features/video/videoPolicy.js';
+import { videoPolicy, needsFragment, validVideoAsset, autoplayDecision, previewControl } from '../dist-tests/features/video/videoPolicy.js';
 const now=100000;
 const base={optimizationEnabled:true,monitoring:true,latestSample:{reachable:true,browserOnline:true,timestamp:now},forecast:{preventiveActionRecommended:false,issuedAt:now},prediction:{state:'healthy'}};
 const warning={...base,forecast:{preventiveActionRecommended:true,issuedAt:now}};
@@ -121,4 +121,23 @@ test('autoplay admits only fresh stable network with actual download headroom',(
 test('autoplay is held for predicted degradation, offline, shadow and accessibility preferences',()=>{
   for(const change of [{optimizationEnabled:false},{prediction:{state:'degrading'}},{forecast:warning.forecast},{monitoring:false}]) assert.equal(autoplayDecision({...previewSignals,...change},manifest.laptop,now,previewContext).allowed,false);
   for(const change of [{online:false},{visible:false},{reducedMotion:true},{saveData:true}]) assert.equal(autoplayDecision(previewSignals,manifest.laptop,now,{...previewContext,...change}).allowed,false);
+});
+
+
+test('gallery hides manual launch while an eligible automatic preview is pending',()=>{
+  for(const selected of [true,false]){
+    assert.equal(previewControl(true,true,true,selected),'preparing');
+    assert.equal(previewControl(true,false,true,selected),'manual');
+    assert.equal(previewControl(false,true,true,selected),'none');
+  }
+  assert.equal(previewControl(true,true,false,false),'none');
+  assert.equal(previewControl(true,true,false,true),'manual'); // explicit close retains control
+});
+test('a fresh healthy recovery can admit preview after the former twelve-second window',()=>{
+  const later=now+45000;
+  const recovered=previewSamples.map(p=>({...p,timestamp:p.timestamp+45000}));
+  assert.equal(autoplayDecision({...previewSignals,prediction:{state:'degrading'}},manifest.laptop,now,previewContext).allowed,false);
+  const decision=autoplayDecision({...previewSignals,latestSample:recovered[1],recentSamples:recovered,signals:{bandwidth:{timestamp:later,mbps:5}}},manifest.laptop,later,previewContext);
+  assert.equal(decision.allowed,true);
+  assert.equal(previewControl(true,decision.allowed,true,false),'preparing');
 });

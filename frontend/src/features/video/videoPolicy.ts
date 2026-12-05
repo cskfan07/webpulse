@@ -94,3 +94,12 @@ export function autoplayDecision(s: VideoSignals & {
   if (!context.visible) return { allowed:false, reason:'Preview held · gallery not visible' };
   return { allowed:true, reason:'Stable connection · muted autoplay' };
 }
+
+/** Gallery affordance follows admission, not a fixed page-entry deadline.
+ * Explicit close/pause keeps manual controls available for the selected clip.
+ */
+export function previewControl(hasClip: boolean, eligible: boolean, pending: boolean, selectedClip: boolean): 'preparing' | 'manual' | 'none' {
+  if (!hasClip) return 'none';
+  if (eligible && pending) return 'preparing';
+  return selectedClip || !eligible ? 'manual' : 'none';
+}
