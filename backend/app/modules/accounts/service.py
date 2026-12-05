@@ -33,21 +33,25 @@ def authenticate(db: Session, data: LoginInput) -> Customer:
     return customer
 
 
-def create_session(db: Session, customer: Customer, previous_token: str | None) -> str:
+def create_session(db: Session, customer: Customer, previous_token: str | None, *, otp_verified: bool = False) -> str:
     token = secrets.token_urlsafe(32)
     now = int(time.time())
     db.execute(delete(CustomerSession).where(CustomerSession.expires_at <= now))
     if previous_token:
         db.execute(delete(CustomerSession).where(CustomerSession.token_hash == token_digest(previous_token)))
-    db.add(CustomerSession(token_hash=token_digest(token), customer_id=customer.id, expires_at=now + SESSION_SECONDS))
+    db.add(CustomerSession(token_hash=token_digest(token), customer_id=customer.id, expires_at=now + SESSION_SECONDS, otp_verified=otp_verified))
     db.commit()
     return token
 
 
 def get_customer(db: Session, token: str | None) -> Customer:
     if token and len(token) <= 128:
-        customer = db.scalar(select(Customer).join(CustomerSession).where(
-            CustomerSession.token_hash == token_digest(token), CustomerSession.expires_at > int(time.time()), Customer.is_active.is_(True)))
+        from .hardening import enabled
+        query = select(Customer).join(CustomerSession).where(
+            CustomerSession.token_hash == token_digest(token), CustomerSession.expires_at > int(time.time()), Customer.is_active.is_(True))
+        if enabled():
+            query = query.where(Customer.email_verified_at.is_not(None), CustomerSession.otp_verified.is_(True))
+        customer = db.scalar(query)
         if customer:
             return customer
     raise HTTPException(401, 'Sign in required')

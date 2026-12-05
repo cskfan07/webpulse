@@ -1,11 +1,12 @@
 from fastapi import APIRouter, Depends, HTTPException, Request
 from fastapi.responses import RedirectResponse
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session, joinedload
 from starlette.datastructures import UploadFile
 from starlette.concurrency import run_in_threadpool
 from app.database.session import get_session
 from app.modules.accounts.rate_limit import limit_attempts
+from app.modules.accounts import hardening
 from app.modules.accounts.security import secure_cookie
 from app.modules.categories.models import Category
 from app.modules.inventory.models import Inventory
@@ -15,6 +16,11 @@ from .catalog import add_category, save_product, text_field, int_field, change_g
 from .images import MAX_INPUT
 from .pages import listing, login_page, product_form, media_busy_page
 from .videos import MAX_VIDEO_INPUT, save_video, encoder_busy, EncoderBusy
+
+from app.modules.orders.models import Order, OrderItem
+from app.modules.orders.fulfillment import apply_action
+from app.modules.users.models import Customer
+from .order_pages import LABELS, order_list, order_detail
 
 router = APIRouter(prefix='/admin', include_in_schema=False)
 
@@ -29,7 +35,8 @@ def admin_home(request: Request, db: Session = Depends(get_session)):
         return RedirectResponse('/admin/login', status_code=303)
     records = db.execute(select(ProductRecord, Inventory.stock).options(joinedload(ProductRecord.category))
         .outerjoin(Inventory, Inventory.product_id==ProductRecord.id).order_by(ProductRecord.sort_order, ProductRecord.id)).all()
-    return listing(records, categories(db), request.query_params.get('saved')=='1')
+    new_orders = db.scalar(select(func.count()).select_from(Order).where(Order.status == 'confirmed', Order.payment_method == 'cod'))
+    return listing(records, categories(db), request.query_params.get('saved')=='1', new_orders=new_orders)
 
 
 @router.get('/login')
@@ -45,12 +52,15 @@ async def authenticate(request: Request, db: Session = Depends(get_session)):
     trusted_post(request)
     if request.headers.get('content-type', '').split(';', 1)[0] != 'application/x-www-form-urlencoded':
         raise HTTPException(415, 'Use the sign-in form')
-    limit_attempts(f'admin-auth:{request.client.host if request.client else "unknown"}')
+    if hardening.enabled():
+        await run_in_threadpool(hardening.auth_limit, request, None, "admin")
+    else:
+        limit_attempts(f'admin-auth:{request.client.host if request.client else "unknown"}')
     async with request.form(max_files=0, max_fields=2, max_part_size=1024) as form:
         password = form.get('password')
         response = RedirectResponse('/admin', status_code=303)
-        if not isinstance(password, str) or not await run_in_threadpool(sign_in, request, db, password, response):
-            return login_page('Invalid credentials.')
+        if not isinstance(password, str) or not await run_in_threadpool(sign_in, request, db, password, response, str(form.get("code", ""))):
+            return login_page('Invalid credentials or verification code.' if hardening.enabled() else 'Invalid credentials.')
     return response
 
 
@@ -160,3 +170,42 @@ async def product_gallery_save(product_id: str, request: Request, db: Session = 
             bodies.append(body)
         await run_in_threadpool(change_gallery,db,product_id,version,action,bodies,int_field(form,'index',11) if 'index' in form else 0)
     return RedirectResponse(f'/admin/products/{product_id}',status_code=303)
+
+
+@router.get('/orders')
+def orders_index(request: Request, status: str = '', offset: int = 0, db: Session = Depends(get_session)):
+    require_admin(request, db)
+    if (status and status not in LABELS) or not 0 <= offset <= 1_000_000:
+        raise HTTPException(422, 'Invalid order filter')
+    counts = dict(db.execute(select(Order.status, func.count()).group_by(Order.status)).all())
+    query = select(Order, Customer).join(Customer, Customer.id == Order.customer_id)
+    if status:
+        query = query.where(Order.status == status)
+    records = db.execute(query.order_by(Order.id.desc()).offset(offset).limit(51)).all()
+    return order_list(records[:50], {'Total orders': sum(counts.values()), 'New COD orders': counts.get('confirmed', 0),
+        'In progress': sum(counts.get(s, 0) for s in ('processing', 'packed', 'shipped')), 'Delivered': counts.get('delivered', 0)}, status, offset, len(records) > 50)
+
+
+@router.get('/orders/{order_id}')
+def order_view(order_id: int, request: Request, db: Session = Depends(get_session)):
+    require_admin(request, db)
+    record = db.execute(select(Order, Customer).join(Customer, Customer.id == Order.customer_id).where(Order.id == order_id)).first()
+    if record is None:
+        raise HTTPException(404, 'Order not found')
+    order, customer = record
+    items = db.execute(select(OrderItem, ProductRecord.name).join(ProductRecord, ProductRecord.id == OrderItem.product_id)
+        .where(OrderItem.order_id == order_id).order_by(OrderItem.product_id)).all()
+    return order_detail(order, customer, items, request.query_params.get('saved') == '1')
+
+
+@router.post('/orders/{order_id}')
+async def order_change(order_id: int, request: Request, db: Session = Depends(get_session)):
+    trusted_post(request); require_admin(request, db)
+    if request.headers.get('content-type', '').split(';', 1)[0] != 'application/x-www-form-urlencoded':
+        raise HTTPException(415, 'Use the order action form')
+    async with request.form(max_files=0, max_fields=3, max_part_size=1024) as form:
+        version = int_field(form, 'version', 2_147_483_646, 1)
+        action = text_field(form, 'action', 16)
+        reason = text_field(form, 'reason', 300) if action == 'cancelled' else ''
+        await run_in_threadpool(apply_action, db, order_id, version, action, reason)
+    return RedirectResponse(f'/admin/orders/{order_id}?saved=1', status_code=303)

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { readFileSync } from 'node:fs';
-import { videoPolicy, needsFragment, validVideoAsset } from '../dist-tests/features/video/videoPolicy.js';
+import { videoPolicy, needsFragment, validVideoAsset, autoplayDecision } from '../dist-tests/features/video/videoPolicy.js';
 const now=100000;
 const base={optimizationEnabled:true,monitoring:true,latestSample:{reachable:true,browserOnline:true,timestamp:now},forecast:{preventiveActionRecommended:false,issuedAt:now},prediction:{state:'healthy'}};
 const warning={...base,forecast:{preventiveActionRecommended:true,issuedAt:now}};
@@ -105,4 +105,20 @@ test('uploaded muxed H264 AAC manifest must use identical supported codecs', asy
   assert.ok(validUploadedVideo(v));
   assert.equal(validUploadedVideo({...v,low:{...v.low,mime:'video/mp4; codecs="avc1.42c01f"'}}),false);
   assert.equal(validUploadedVideo({...v,high:{...v.high,mime:'audio/mpeg'},low:{...v.low,mime:'audio/mpeg'}}),false);
+});
+
+const previewContext = {online:true,visible:true,reducedMotion:false,saveData:false};
+const previewSamples = [{timestamp:now-5000,reachable:true,browserOnline:true,responseMs:40},{timestamp:now,reachable:true,browserOnline:true,responseMs:45}];
+const previewSignals = {...base,latestSample:previewSamples[1],recentSamples:previewSamples,signals:{bandwidth:{timestamp:now,mbps:5}}};
+test('autoplay admits only fresh stable network with actual download headroom',()=>{
+  assert.equal(autoplayDecision(previewSignals,manifest.laptop,now,previewContext).allowed,true);
+  assert.equal(autoplayDecision({...previewSignals,signals:{bandwidth:null}},manifest.laptop,now,previewContext).allowed,false);
+  assert.equal(autoplayDecision({...previewSignals,signals:{bandwidth:{timestamp:now,mbps:.05}}},manifest.laptop,now,previewContext).allowed,false);
+  assert.equal(autoplayDecision(previewSignals,manifest.laptop,now+21000,previewContext).allowed,false);
+  assert.equal(autoplayDecision({...previewSignals,recentSamples:[previewSamples[1]]},manifest.laptop,now,previewContext).allowed,false);
+  assert.equal(autoplayDecision({...previewSignals,recentSamples:[{...previewSamples[0],reachable:false},previewSamples[1]]},manifest.laptop,now,previewContext).allowed,false);
+});
+test('autoplay is held for predicted degradation, offline, shadow and accessibility preferences',()=>{
+  for(const change of [{optimizationEnabled:false},{prediction:{state:'degrading'}},{forecast:warning.forecast},{monitoring:false}]) assert.equal(autoplayDecision({...previewSignals,...change},manifest.laptop,now,previewContext).allowed,false);
+  for(const change of [{online:false},{visible:false},{reducedMotion:true},{saveData:true}]) assert.equal(autoplayDecision(previewSignals,manifest.laptop,now,{...previewContext,...change}).allowed,false);
 });

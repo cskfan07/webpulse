@@ -1,0 +1,60 @@
+/* The dashboard is a separate modal workspace, not a second engine instance. */
+.engine-drawer .intelligence-workspace:not([open]) { display: none; }
+.engine-drawer .intelligence-workspace[open] {
+  position: fixed; inset: 0; margin: 0; width: 100%; max-width: none; height: 100dvh; max-height: none;
+  border: 0; border-radius: 0; background: #eef2ef; color: #203532; display: flex;
+  flex-direction: column; overflow: hidden; padding: 0; box-shadow: none;
+}
+.intelligence-workspace::backdrop { background: #eef2ef; }
+.intelligence-workspace .monitor-sticky { padding: 20px max(24px,calc((100vw - 1240px)/2)) 0; background: #fff; }
+.intelligence-workspace .monitor-title h2 { font-size: clamp(1.5rem,3vw,2.25rem); }
+.workspace-subtitle { color: var(--muted); font-size: .85rem; margin-top: 5px; }
+.workspace-return { border: 1px solid var(--border); border-radius: 8px; background: white; padding: 10px 14px; color: var(--ink); font-size: .85rem; font-weight: 650; white-space: nowrap; }
+.intelligence-workspace .monitor-sections { gap: 18px; }
+.intelligence-workspace .monitor-sections button { flex: 0 0 auto; min-width: 105px; font-size: .88rem; }
+.intelligence-workspace .monitor-content { width: 100%; max-width: 1240px; margin: 0 auto; padding: 24px; flex: 1; }
+.intelligence-workspace .monitor-overview-heading h2 { font-size: 1.7rem; }
+.intelligence-workspace .monitor-primary-metrics { border: 0; padding: 0; }
+.workspace-kpis { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 12px; }
+.workspace-kpis > div, .workspace-card { background: white; border: 1px solid #dce4de; border-radius: 12px; padding: 16px; min-width: 0; }
+.intelligence-workspace .monitor-primary-metrics > div + div { padding: 16px; border: 1px solid #dce4de; }
+.workspace-kpis > div { display: grid; gap: 8px; }
+.workspace-kpis span { font-size: .77rem; color: var(--muted); }
+.workspace-kpis strong { font-size: clamp(1.25rem,2.7vw,1.85rem); letter-spacing: -.04em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.workspace-kpis small { font-size: .78rem; font-weight: 500; letter-spacing: 0; color: var(--muted); }
+.workspace-overview-grid { display: grid; grid-template-columns: minmax(0,1.45fr) minmax(0,1fr); gap: 14px; margin: 16px 0; align-items: start; }
+.intelligence-workspace .forecast-panel { margin: 0; padding: 0; border: 0; }
+.intelligence-workspace .forecast-heading h3, .workspace-card h3 { font-size: 1.08rem; }
+.intelligence-workspace .forecast-heading > span, .intelligence-workspace .forecast-description, .intelligence-workspace .forecast-warning { font-size: .86rem; }
+.intelligence-workspace .forecast-chart { max-width: 580px; margin-inline: auto; }
+.intelligence-workspace .forecast-chart figcaption { font-size: .78rem; }
+.intelligence-workspace .forecast-horizons strong { font-size: 1.05rem; }
+.intelligence-workspace .forecast-horizons span, .intelligence-workspace .forecast-horizons small { font-size: .76rem; }
+.workspace-decisions h3 { margin: 6px 0; }
+.workspace-decisions p { font-size: .83rem; line-height: 1.5; color: var(--muted); }
+.workspace-decisions dl { margin: 14px 0; }
+.workspace-decisions dl > div { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; border-bottom: 1px solid var(--border); padding: 12px 0; }
+.workspace-decisions dt { font-size: .8rem; color: var(--muted); }
+.workspace-decisions dd { margin: 0; text-align: right; font-size: .83rem; font-weight: 650; overflow-wrap: anywhere; }
+.workspace-decision-reason { padding-top: 3px; }
+.workspace-section-heading { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.workspace-section-heading h3 { font-size: 1.08rem; }
+.workspace-section-heading span { font-size: .75rem; color: var(--muted); }
+.workspace-action-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; align-items: start; }
+.intelligence-workspace .workspace-action-grid > section { background: white; border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin: 0; min-width: 0; }
+.intelligence-workspace .monitor-history { background: white; border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+.intelligence-workspace .monitor-history ol { max-height: 220px; }
+.intelligence-workspace .monitor-details { margin-top: 16px; }
+.intelligence-workspace .signal-metrics { grid-template-columns: repeat(4,minmax(0,1fr)); }
+.gallery-preview-action { margin-top: 10px; }
+@media(max-width: 780px) {
+  .workspace-overview-grid,.workspace-action-grid { grid-template-columns: minmax(0,1fr); }
+  .workspace-kpis,.intelligence-workspace .signal-metrics { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .intelligence-workspace .monitor-sticky { padding: 14px 14px 0; }
+  .intelligence-workspace .monitor-content { padding: 16px 14px; }
+  .intelligence-workspace .monitor-sections { gap: 4px; }
+  .intelligence-workspace .monitor-sections button { min-width: 72px; }
+  .workspace-subtitle { display: none; }
+  .workspace-return { padding: 8px; font-size: .75rem; }
+}
+@media(max-height: 420px) { .engine-drawer .intelligence-workspace[open] { overflow-y: auto; display: block; } .intelligence-workspace .monitor-content { overflow: visible; } }

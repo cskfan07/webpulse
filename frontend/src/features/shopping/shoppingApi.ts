@@ -10,8 +10,8 @@ export interface CartLine {
 }
 export interface Cart { version: number; items: CartLine[]; total_inr: number }
 export interface OrderLine { product_id: string; quantity: number; unit_price_inr: number }
-export interface Order { id: number; status: string; total_inr: number; items: OrderLine[]; delivery_address: AddressInput | null }
-export interface CheckoutInput { cart_version: number; expected_total_inr: number; address_id: number; idempotency_key: string }
+export interface Order { id: number; status: string; payment_method: string; payment_status: string; cancellation_reason: string | null; total_inr: number; items: OrderLine[]; delivery_address: AddressInput | null }
+export interface CheckoutInput { payment_method: 'cod'; cart_version: number; expected_total_inr: number; address_id: number; idempotency_key: string }
 
 export class ShoppingError extends Error {
   constructor(public status: number, message: string) { super(message); }

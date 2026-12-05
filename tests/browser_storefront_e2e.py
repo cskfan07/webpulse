@@ -69,7 +69,7 @@ def private_get(context, path):
 
 def browser_checks(browser, expanded=False):
     catalog_count = 32 if expanded else 4
-    context = browser.new_context(viewport={'width': 1280, 'height': 800})
+    context = browser.new_context(viewport={'width': 1280, 'height': 800}, reduced_motion='reduce')
     page = context.new_page()
     page.set_default_timeout(15000)
     errors = []
@@ -111,13 +111,14 @@ def browser_checks(browser, expanded=False):
         panel.get_by_role('button', name='Actions', exact=True).click()
         expect(panel.get_by_role('heading', name='Shadow mode')).to_be_visible()
         panel.get_by_role('switch').click()
-        expect(switch(page)).to_have_attribute('aria-checked', 'true')
+        expect(panel.get_by_role('switch')).to_have_attribute('aria-checked', 'true')
         expect(panel.get_by_role('heading', name='Active mode')).to_be_visible()
         panel.get_by_role('button', name='Recovery', exact=True).click()
         expect(panel.get_by_role('heading', name='Cache & recovery')).to_be_visible()
         page.keyboard.press('Escape')
         expect(launcher).to_be_focused()
         expect(panel).to_be_hidden()
+        expect(switch(page)).to_have_attribute('aria-checked', 'true')
         with page.expect_response(lambda r: r.url == API+'/api/network/ping' and r.status == 204, timeout=20000):
             pass
         # A response event precedes the React snapshot update.
@@ -125,7 +126,7 @@ def browser_checks(browser, expanded=False):
         launcher.click()
         panel.get_by_role('button', name='Overview', exact=True).click()
         assert sample_count(panel) > before, 'Monitoring stopped while drawer was hidden'
-        launcher.click()
+        panel.get_by_role('button', name='Close network monitor').click()
         print('PASS: monitor navigation, shared toggle, Escape and continued sampling', flush=True)
 
         navigate(page, '#account')
@@ -289,7 +290,7 @@ def browser_checks(browser, expanded=False):
         assert views.count() >= 2
         views.nth(1).click()
         expect(views.nth(1)).to_have_attribute('aria-pressed', 'true')
-        # The same thumbnail rail navigates images and clips; selection alone never starts video.
+        # Reduced-motion test context keeps clips manual.
         gallery = page.get_by_role('region', name='Product media gallery')
         expect(gallery.get_by_role('button', name='Previous media')).to_be_enabled()
         gallery.get_by_role('button', name='Clip 1', exact=True).click()
@@ -333,7 +334,7 @@ def browser_checks(browser, expanded=False):
         expect(page.get_by_role('heading', name='Changes awaiting sync')).to_be_visible()
         expect(page.get_by_text('laptop: quantity 2')).to_be_visible()
         assert page.evaluate('navigator.onLine') is False
-        expect(page.get_by_role('button', name='Place demo order')).to_have_count(0)
+        expect(page.get_by_role('button', name='Place COD order')).to_have_count(0)
         # OFF pauses replay; reconnect without allowing the pending intent to run.
         switch(page).click()
         expect(switch(page)).to_have_attribute('aria-checked', 'false')
@@ -353,11 +354,12 @@ def browser_checks(browser, expanded=False):
         # Reject a forged origin, without modifying the verified cart.
         denied = context.request.put(SITE+'/api/cart/items', headers={**ACTION, 'Origin':'https://untrusted.example'}, data={'product_id':'laptop','quantity':3,'version':recovered['version']})
         assert denied.status == 403 and private_get(context, '/api/cart') == recovered
-        expect(page.get_by_role('button', name='Place demo order')).to_be_enabled(timeout=25000)
+        expect(page.get_by_role('button', name='Place COD order')).to_be_enabled(timeout=25000)
         with page.expect_response(lambda r: r.url.split('?')[0] == SITE+'/api/orders' and r.request.method == 'POST') as result:
-            page.get_by_role('button', name='Place demo order').click()
+            page.get_by_role('button', name='Place COD order').click()
         assert result.value.ok
         order = result.value.json()
+        assert order["payment_method"] == "cod" and order["payment_status"] == "pending"
         expect(page.get_by_role('heading', name='Thank you for your order.')).to_be_visible()
         replay = context.request.post(SITE+'/api/orders', headers=ACTION, data=result.value.request.post_data_json)
         assert replay.ok and replay.json() == order
@@ -457,12 +459,12 @@ def main():
     vite = ROOT/'node_modules/vite/bin/vite.js'
     if not vite.is_file():
         raise RuntimeError('Install locked dependencies with npm ci before running browser tests.')
-    env = {**os.environ, 'VITE_API_URL':API, 'VITE_NETWORK_LAB':'0'}
+    env = {**os.environ, 'VITE_API_URL':API, 'VITE_NETWORK_LAB':'0', 'VITE_SAME_ORIGIN':'0'}
     build = ['cmd.exe','/d','/c','npm','run','build'] if os.name == 'nt' else ['npm','run','build']
     subprocess.run(build, cwd=ROOT, env=env, check=True)
     with disposable_directory(prefix='webpulse-e2e-') as directory:
         temp = Path(directory)
-        env.update(WEBPULSE_DATABASE_URL=URL.create('sqlite', database=str(temp/'acceptance.sqlite3')).render_as_string(hide_password=False), WEBPULSE_ALLOWED_ORIGINS=SITE, WEBPULSE_SECURE_COOKIE='false', WEBPULSE_MEDIA_STORAGE='local')
+        env.update(WEBPULSE_DATABASE_URL=URL.create('sqlite', database=str(temp/'acceptance.sqlite3')).render_as_string(hide_password=False), WEBPULSE_ALLOWED_ORIGINS=SITE, WEBPULSE_SECURE_COOKIE='false', WEBPULSE_MEDIA_STORAGE='local', WEBPULSE_AUTH_HARDENING='0', WEBPULSE_SERVE_STOREFRONT='0')
         subprocess.run([sys.executable,'-m','alembic','upgrade','head'], cwd=ROOT/'backend', env=env, check=True)
         expanded = os.getenv('WEBPULSE_TEST_EXPANDED') == '1'
         if expanded:

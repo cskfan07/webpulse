@@ -21,3 +21,19 @@ services:
         sync: false
       - key: WEBPULSE_B2_APPLICATION_KEY
         sync: false
+      - key: WEBPULSE_OTP_SECRET
+        sync: false
+      - key: WEBPULSE_GMAIL_CLIENT_ID
+        sync: false
+      - key: WEBPULSE_GMAIL_CLIENT_SECRET
+        sync: false
+      - key: WEBPULSE_GMAIL_REFRESH_TOKEN
+        sync: false
+      - key: WEBPULSE_GMAIL_SENDER_EMAIL
+        sync: false
+      - key: WEBPULSE_TURNSTILE_SITE_KEY
+        sync: false
+      - key: WEBPULSE_TURNSTILE_SECRET
+        sync: false
+      - key: WEBPULSE_ADMIN_TOTP_SECRET
+        sync: false

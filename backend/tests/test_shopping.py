@@ -38,7 +38,7 @@ def put(client, quantity, version, product='laptop'):
 
 def checkout_data(client, address):
     cart = client.get('/api/cart').json()
-    return {'cart_version': cart['version'], 'expected_total_inr': cart['total_inr'],
+    return {'payment_method': 'cod', 'cart_version': cart['version'], 'expected_total_inr': cart['total_inr'],
             'address_id': address, 'idempotency_key': uuid4().hex}
 
 
@@ -65,7 +65,8 @@ def test_checkout_idempotent_and_stock(customer):
     result = client.post('/api/orders', headers=HEADERS, json=data)
     assert result.status_code == 200, result.text
     order = result.json()
-    assert order['status'] == 'confirmed_demo'
+    assert order['status'] == 'confirmed'
+    assert order['payment_method'] == 'cod' and order['payment_status'] == 'pending'
     assert order['delivery_address']['city'] == 'Pune'
     assert client.post('/api/orders', headers=HEADERS, json=data).json() == order
     assert client.post('/api/orders', headers=HEADERS, json={**data, 'expected_total_inr': 1}).status_code == 409

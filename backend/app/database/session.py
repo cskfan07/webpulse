@@ -22,7 +22,7 @@ def database_url() -> str:
 
 @lru_cache(maxsize=4)
 def engine_for(url: str) -> Engine:
-    engine = create_engine(url, pool_pre_ping=True)
+    engine = create_engine(url, pool_pre_ping=True, hide_parameters=True)
     if engine.dialect.name == "sqlite":
         # SQLite does not enforce foreign keys unless enabled per connection.
         @event.listens_for(engine, "connect")

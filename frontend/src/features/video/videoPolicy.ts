@@ -72,3 +72,25 @@ export function validUploadedVideo(value: unknown): value is VideoManifest {
   }
   return true;
 }
+
+/** Autoplay is an optional intervention, not evidence of bandwidth or a guarantee of playback.
+ * Require two fresh healthy probes, no forecast warning and sufficient measured delivery headroom.
+ */
+export function autoplayDecision(s: VideoSignals & {
+  recentSamples: readonly { timestamp:number; reachable:boolean; browserOnline:boolean; responseMs:number|null }[];
+  signals: { bandwidth: {timestamp:number; mbps:number} | null };
+}, manifest: VideoManifest, now: number, context: {online:boolean; visible:boolean; reducedMotion:boolean; saveData:boolean}) {
+  if (!s.optimizationEnabled) return { allowed:false, reason:'Manual playback · optimization off' };
+  if (context.reducedMotion || context.saveData) return { allowed:false, reason:'Manual playback preferred' };
+  if (!context.online || s.latestSample?.reachable === false || s.prediction.state === 'offline') return { allowed:false, reason:'Connection unavailable · play when online' };
+  if (!s.monitoring || s.prediction.state !== 'healthy' || s.forecast.preventiveActionRecommended) return { allowed:false, reason:'Autoplay held until connection is stable' };
+  const last = s.recentSamples.slice(-2);
+  if (last.length !== 2 || last[0].timestamp >= last[1].timestamp || last[1].timestamp !== s.latestSample?.timestamp || now-last[1].timestamp>20000 || last.some(p=>!p.reachable || !p.browserOnline || p.timestamp>now || now-p.timestamp>35000 || p.responseMs===null || !Number.isFinite(p.responseMs) || p.responseMs<0 || p.responseMs>300)) return { allowed:false, reason:'Waiting for stable measurements' };
+  const bandwidth = s.signals.bandwidth;
+  if (!bandwidth || !Number.isFinite(bandwidth.mbps) || bandwidth.mbps<=0 || now-bandwidth.timestamp>60000 || bandwidth.timestamp>now) return { allowed:false, reason:'Waiting for measured download capacity' };
+  const worstBytes = Math.max(...manifest.high.segments.map(a=>a.bytes)) + manifest.high.init.bytes;
+  const estimateMs = worstBytes * 8 / (bandwidth.mbps * 1000) + 2 * Math.max(...last.map(p=>p.responseMs!));
+  if (!Number.isFinite(estimateMs) || estimateMs > manifest.segmentSeconds * 750) return { allowed:false, reason:'Manual playback · limited download capacity' };
+  if (!context.visible) return { allowed:false, reason:'Preview held · gallery not visible' };
+  return { allowed:true, reason:'Stable connection · muted autoplay' };
+}

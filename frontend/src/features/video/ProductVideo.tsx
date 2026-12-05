@@ -17,12 +17,12 @@ export function VideoPlayer({ product, manifest, snapshot, onClose }: { product:
   useEffect(()=>{
     if (!videoRef.current) return;
     wanted.current=true; setPlaying(true);
-    return streamVideo(videoRef.current,manifest,product,API_URL,()=>snapshotRef.current,()=>wanted.current);
+    return streamVideo(videoRef.current,manifest,product,API_URL,()=>snapshotRef.current,()=>wanted.current,undefined,()=>{wanted.current=false;setPlaying(false);});
   },[manifest,product,generation]);
   function toggle(){
     const video=videoRef.current; if(!video)return;
     wanted.current=!wanted.current; setPlaying(wanted.current);
-    if(wanted.current) void video.play().catch(()=>{}); else video.pause();
+    if(wanted.current) void video.play().catch((error: unknown)=>{if(error instanceof DOMException && error.name==='NotAllowedError'){wanted.current=false;setPlaying(false);}}); else video.pause();
   }
   const ready=stats.product===product;
   const completed=ready && stats.state==='Completed';
@@ -36,8 +36,7 @@ export function VideoPlayer({ product, manifest, snapshot, onClose }: { product:
       <button type="button" className="secondary-button" onClick={()=>setGeneration(n=>n+1)}>Restart video</button>
       <button type="button" className="secondary-button" onClick={onClose}>Close video</button>
     </div>
-    <p role="status" className="video-status">{ready?stats.state:'Preparing video'} · {ready?stats.policy:'Starting'}</p>
-    <details className="gallery-video-metrics"><summary>Adaptive playback metrics</summary><VideoMetricsPanel /></details>
+    <p role="status" className="video-status">{ready?stats.state:'Preparing video'}</p>
   </div>;
 }
 export function VideoMetricsPanel(){

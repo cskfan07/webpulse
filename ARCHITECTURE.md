@@ -1,13 +1,34 @@
 # Architecture
 
-- `frontend`: React storefront, feature components, data services, engine hook. It consumes the SDK but does not implement the risk algorithm.
-- `packages/webpulse-core`: framework-independent TypeScript. `NetworkMonitor` emits samples, `predictNetwork` evaluates them, `planResources` proposes image quality, `OptimizationController` gates the proposal, `WebPulse` publishes snapshots.
-- `backend`: FastAPI, product router → service → SQLAlchemy repository → database; separate network probe router. Media files have two WebP resolutions. Alembic manages the database schema; SQLite is the local default and PostgreSQL is configurable. Customer, cart and order schemas are foundation only, not implemented workflows. Database health is separate from the low-overhead network probe.
+WebPulse is a framework-independent browser network intelligence SDK; PulseStore is the React demonstration application.
 
-## Flow
+```mermaid
+flowchart TD
+    Browser[PulseStore React storefront] --> SDK[WebPulse SDK]
+    SDK --> Monitor[Active probes and passive resource observations]
+    Monitor --> Forecast[Trend estimation and 5/10/15-second forecasts]
+    Forecast --> Policy[Resource and synchronization policies]
+    Policy --> Gate{Optimization enabled?}
+    Gate -->|Yes| Adapt[Adaptive requests, media, cache and synchronization]
+    Gate -->|No| Shadow[Standard delivery with shadow observations]
+    SDK --> Dashboard[Intelligence workspace]
+    Browser --> API[FastAPI same-origin API]
+    Adapt --> API
+    Shadow --> API
+    API --> DB[(Neon PostgreSQL or local SQLite)]
+    API --> Media[Local media or private Backblaze B2]
+    API --> Security[Gmail Send API and Turnstile]
+```
 
-`NetworkMonitor → PredictionEngine → ResourcePlanner → OptimizationController → React image policy`
+## Boundaries
 
-Monitoring begins on application mount and ends on application teardown, not on optimization toggle. Both modes incur monitoring overhead. Background tabs may be throttled and closed browsers cannot monitor. Window is bounded to 60 samples. The initial trend score is heuristic, not a calibrated probability or a forecast of abrupt disconnection. A server outage and a degraded network may produce the same probe failure. No active throughput test yet.
+- `packages/webpulse-core`: network monitoring, statistical trend forecasts, bounded public prefetch, scheduling, compression and synchronization policies. Monitoring continues in both modes.
+- `frontend`: React and TypeScript storefront, gallery, account and shopping workflows, service worker shell, bounded IndexedDB stores, intelligence workspace and adaptive segmented video player.
+- `backend`: FastAPI routers, service and repository layers, SQLAlchemy models, Alembic migrations and separate server-rendered operator administration. PostgreSQL is used in deployment; SQLite supports local development and isolated tests.
+- Public media uses stable same-origin `/media/` URLs. FFmpeg produces aligned high/low video fragments; private B2 credentials stay on the server. Public catalog reads and media are eligible for bounded caching; private responses and credentials are excluded.
+- Hardened customer sessions require password and email OTP verification; the separate operator uses password and TOTP. Mutation requests require trusted origins and server-side ownership checks. Offline saved-product and bag intents replay after authenticated version checks; private profile/address drafts remain in tab memory. Checkout requires connectivity.
+- Render runs the built React shell and FastAPI in a single Docker service with HTTPS. The local network simulation laboratory is not exposed in production.
 
-Switch OFF: standard high-quality policy. Switch ON: latest proposal applied through React. Previously downloaded bytes are not reversed. Image switches can trigger additional downloads. Standard high quality is the baseline, with lazy loading still enabled.
+## Measurement limits
+
+Probes measure the application path, including server and storage delays. Trend forecasts are heuristic rather than calibrated probabilities. Sudden outages may be unpredictable. Shadow mode observes without adaptive interventions; both modes have monitoring overhead. Browser visibility, caching, media codecs and external services affect results. Earlier controlled benchmarks do not measure the latest deployment or new autoplay policy. See [test procedures](docs/TESTING.md) and [release verification](docs/RELEASE_VERIFICATION.md).

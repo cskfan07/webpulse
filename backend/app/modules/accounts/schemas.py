@@ -5,6 +5,7 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator
 class LoginInput(BaseModel):
     email: str = Field(max_length=254)
     password: str = Field(min_length=1, max_length=128)
+    bot_token: str | None = Field(default=None, max_length=2048)
 
     @field_validator('email')
     @classmethod
@@ -47,3 +48,21 @@ class AddressInput(BaseModel):
 class AddressOutput(AddressInput):
     model_config = ConfigDict(from_attributes=True)
     id: int
+
+
+class ChallengeOutput(BaseModel):
+    challenge_id: str
+    purpose: str
+    expires_in: int
+
+
+class VerifyInput(BaseModel):
+    challenge_id: str = Field(pattern=r'^[A-Za-z0-9_-]{43}$')
+    code: str = Field(pattern=r'^[0-9]{6}$')
+    new_password: str | None = Field(default=None, min_length=12, max_length=128)
+
+
+class ResetInput(BaseModel):
+    email: str = Field(max_length=254)
+    bot_token: str = Field(max_length=2048)
+    normalize_email = field_validator('email')(LoginInput.normalize_email.__func__)

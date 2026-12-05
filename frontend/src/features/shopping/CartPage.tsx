@@ -37,7 +37,7 @@ export function CartPage() {
   return <section className="shopping-page" id="cart" tabIndex={-1}>
     <a className="text-link" href="#catalog">← Continue shopping</a>
     <div className="shopping-heading"><span className="eyebrow">Your selection</span><h1>Shopping bag</h1></div>
-    {order ? <div className="order-confirmation" role="status"><span className="eyebrow">Confirmed · Demo</span><h2>Thank you for your order.</h2><p>Order #{order.id} · {formatPrice(order.total_inr)}. No real payment was taken.</p><a className="shopping-primary" href="#orders">View your orders</a></div> : <>
+    {order ? <div className="order-confirmation" role="status"><span className="eyebrow">Order confirmed</span><h2>Thank you for your order.</h2><p>Order #{order.id} · {formatPrice(order.total_inr)}. Payment: {order.payment_method === 'cod' ? 'Cash on delivery' : 'Legacy demo'}. No online payment was taken.</p><a className="shopping-primary" href="#orders">View your orders</a></div> : <>
       <RecoveryNotice />
       {error && <div role="alert" className="shopping-error"><p>{error}</p><button type="button" className="secondary-button" disabled={busy || checkoutLocked || recovery.busy || recovery.unavailable} onClick={() => void refresh()}>Refresh bag</button></div>}
       {!cart && !error && <p role="status">{busy ? 'Loading your bag…' : 'Load your bag when connected.'} {!busy && <button className="text-link" onClick={() => void refresh()}>Refresh bag</button>}</p>}

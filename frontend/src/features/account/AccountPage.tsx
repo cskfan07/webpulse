@@ -25,8 +25,15 @@ function Profile({ customer, onChange, onProfile, gate, visible }: { customer: C
     catch { setMessage('Sign-out could not be confirmed. Reconnect and try again.'); }
     finally { setBusy(false); }
   }
+  async function revokeOthers() {
+    if (!verified || !window.confirm("Sign out all other devices?")) return;
+    setBusy(true);
+    try { await accountApi.revokeOthers(customer.id); setMessage("Other sessions signed out."); }
+    catch { setMessage("Could not revoke sessions. Try again online."); }
+    finally { setBusy(false); }
+  }
   return <><div className="account-heading"><div><span className="eyebrow">Account</span><h1>Your details</h1></div><button className="secondary-button" disabled={busy || !verified} onClick={() => void logout()}>Sign out</button></div>
-    <div className="account-columns"><section className="account-section"><h2>Profile</h2><form className="account-form" onSubmit={save}><label>Name<input required maxLength={120} readOnly={!action.canSubmit || busy} value={name} onChange={e => setName(e.target.value)}/></label><label>Email address<input readOnly value={customer.email}/></label><button className="account-primary" disabled={busy || !action.canSubmit}>Save changes</button>{message && <p role="status">{message}</p>}</form><AccountActionStatus action={action}/></section><AddressBook customerId={customer.id} gate={gate} visible={visible} /></div></>;
+    <div className="account-columns"><section className="account-section"><h2>Profile</h2><form className="account-form" onSubmit={save}><label>Name<input required maxLength={120} readOnly={!action.canSubmit || busy} value={name} onChange={e => setName(e.target.value)}/></label><label>Email address<input readOnly value={customer.email}/></label><button className="account-primary" disabled={busy || !action.canSubmit}>Save changes</button>{message && <p role="status">{message}</p>}</form><AccountActionStatus action={action}/><button className="secondary-button" disabled={busy || !verified} onClick={() => void revokeOthers()}>Sign out other devices</button></section><AddressBook customerId={customer.id} gate={gate} visible={visible} /></div></>;
 }
 
 export function AccountPage({ account, enabled, automatic, visible = true }: { account: ReturnType<typeof useAccount>; visible?: boolean; enabled: boolean; automatic: boolean }) {

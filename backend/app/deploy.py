@@ -33,6 +33,12 @@ def configure():
         raise SystemExit('Configure an HTTPS public origin without a path.') from None
     os.environ.update(WEBPULSE_ALLOWED_ORIGINS=origin, WEBPULSE_ADMIN_ORIGIN=origin,
                       WEBPULSE_SECURE_COOKIE='true', WEBPULSE_MEDIA_STORAGE='b2', WEBPULSE_SERVE_STOREFRONT='1')
+    from app.modules.accounts.hardening import validate_config
+    from fastapi import HTTPException
+    try:
+        validate_config()
+    except HTTPException as exc:
+        raise SystemExit(f"Authentication configuration: {exc.detail}") from None
     from app.core.media_storage import cloud_storage, StorageUnavailable
     try:
         cloud_storage()

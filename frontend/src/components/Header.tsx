@@ -18,7 +18,7 @@ export function Header({ snapshot, onChange, query, onSearch, signedIn, onOpenMo
       <span>Discover everyday technology</span>
       <button type="button" className="network-indicator monitor-link" onClick={onOpenMonitor} aria-controls="webpulse-monitor-panel" aria-expanded={monitorOpen}>
         <span className={`status-dot ${snapshot.monitoring ? 'running' : ''}`} />
-        {snapshot.monitoring ? `Monitoring · ${snapshot.prediction.state}` : 'Monitoring starting'}
+        WebPulse dashboard
       </button>
     </div></div>
     <div className="shell header-inner">
@@ -27,7 +27,7 @@ export function Header({ snapshot, onChange, query, onSearch, signedIn, onOpenMo
       <OptimizationSwitch enabled={snapshot.optimizationEnabled} onChange={onChange} />
     </div>
     <nav className="shell navigation" aria-label="Main navigation">
-      <a href="#top">Home</a><a href="#categories">Categories</a><a href="#catalog">Shop collection</a><button type="button" className="monitor-link" onClick={onOpenMonitor} aria-controls="webpulse-monitor-panel" aria-expanded={monitorOpen}>Network intelligence</button><a href="#account">{signedIn ? 'My account' : 'Sign in'}</a><a href="#cart">Bag</a>{signedIn && <><a href="#saved">Saved</a><a href="#orders">Orders</a></>}
+      <a href="#top">Home</a><a href="#categories">Categories</a><a href="#catalog">Shop collection</a><button type="button" className="monitor-link" onClick={onOpenMonitor} aria-controls="webpulse-monitor-panel" aria-expanded={monitorOpen}>Network dashboard</button><a href="#account">{signedIn ? 'My account' : 'Sign in'}</a><a href="#cart">Bag</a>{signedIn && <><a href="#saved">Saved</a><a href="#orders">Orders</a></>}
     </nav>
   </header>;
 }

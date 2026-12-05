@@ -22,3 +22,17 @@ backend/media/video/upload-*/
 # Temporary FFmpeg output
 /backend/init.mp4
 /backend/seg-*.m4s
+
+# Local secrets, backups and diagnostic artifacts
+.env.*
+!.env.example
+*.sqlite3-*
+/client_secret*.json
+**/client_secret*.json
+**/webpulse_gmail_client.json
+**/token.json
+*.pem
+*.key
+*.log
+*.patch
+*.zip

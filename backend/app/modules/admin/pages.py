@@ -18,8 +18,8 @@ MEDIA_SCRIPT_HASH = b64encode(sha256(MEDIA_FORM_SCRIPT.encode()).digest()).decod
 
 
 def page(title, content, signed_in=True, status=200):
-    nav = '<form action="/admin/logout" method="post"><button>Sign out</button></form>' if signed_in else ''
-    return HTMLResponse(f'<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(title)} | PulseStore</title><style>{STYLE}</style><header><a href="/admin"><strong>PulseStore</strong> / Catalog administration</a>{nav}</header><main>{content}</main></html>', status_code=status)
+    nav = '<a href="/admin">Products</a><a href="/admin/orders">Orders</a><form action="/admin/logout" method="post"><button>Sign out</button></form>' if signed_in else ''
+    return HTMLResponse(f'<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{e(title)} | PulseStore</title><style>{STYLE}</style><header><a href="/admin"><strong>PulseStore</strong> / Administration</a>{nav}</header><main>{content}</main></html>', status_code=status)
 
 
 def media_busy_page(product_id):
@@ -27,13 +27,16 @@ def media_busy_page(product_id):
 
 
 def login_page(error=''):
-    return page('Operator sign-in', f'<section class="panel login"><h1>Operator sign-in</h1><p>Separate from customer accounts.</p><p class="error">{e(error)}</p><form method="post" action="/admin/login"><label for="password">Admin password</label><input id="password" type="password" name="password" required maxlength="128" autocomplete="current-password"><p><button>Sign in</button></p></form></section>', False, 401 if error else 200)
+    from app.modules.accounts.hardening import enabled
+    code = '<label for="code">Authenticator code</label><input id="code" name="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required>' if enabled() else ''
+    return page('Operator sign-in', f'<section class="panel login"><h1>Operator sign-in</h1><p>Separate from customer accounts.</p><p class="error">{e(error)}</p><form method="post" action="/admin/login"><label for="password">Admin password</label><input id="password" type="password" name="password" required maxlength="128" autocomplete="current-password">{code}<p><button>Sign in</button></p></form></section>', False, 401 if error else 200)
 
 
-def listing(records, categories, saved=False):
+def listing(records, categories, saved=False, new_orders=0):
     rows = ''.join(f'<tr><td><img src="{e(record.high_image)}" alt="">{e(record.name)}</td><td>{e(record.category.name)}</td><td>₹{record.price_inr:,}</td><td>{stock if stock is not None else "Missing"}</td><td>{"Published" if record.is_active else "Hidden"}</td><td><a href="/admin/products/{e(record.id)}">Edit</a></td></tr>' for record, stock in records)
     message = '<p class="notice">Catalog change saved.</p>' if saved else ''
-    return page('Products', f'<div class="toolbar"><div><h1>Product catalog</h1><p>{len(records)} products · {len(categories)} categories</p></div><a class="button" href="/admin/products/new">+ Add product</a></div>{message}<section class="panel scroll"><table><thead><tr><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Visibility</th><th>Action</th></tr></thead><tbody>{rows}</tbody></table></section><section class="panel"><h2>Categories</h2><p>{e(", ".join(c.name for c in categories))}</p><form action="/admin/categories" method="post"><label for="name">New category name</label><input id="name" name="name" maxlength="100" required><p><button>Add category</button></p></form></section>')
+    orders_notice = f'<p class="notice"><a href="/admin/orders?status=confirmed">{new_orders} new COD orders</a> awaiting processing.</p>' if new_orders else ''
+    return page('Products', f'<div class="toolbar"><div><h1>Product catalog</h1><p>{len(records)} products · {len(categories)} categories</p></div><a class="button" href="/admin/products/new">+ Add product</a></div>{message}{orders_notice}<section class="panel scroll"><table><thead><tr><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Visibility</th><th>Action</th></tr></thead><tbody>{rows}</tbody></table></section><section class="panel"><h2>Categories</h2><p>{e(", ".join(c.name for c in categories))}</p><form action="/admin/categories" method="post"><label for="name">New category name</label><input id="name" name="name" maxlength="100" required><p><button>Add category</button></p></form></section>')
 
 
 def product_form(record, inventory, categories, media_busy=False):

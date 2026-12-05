@@ -4,3 +4,12 @@ export const initialVideoMetrics: VideoMetrics = { active:false, product:'', pol
 let current = initialVideoMetrics;
 const listeners = new Set<() => void>();
 export const videoMetrics = { getSnapshot: () => current, subscribe: (listener: () => void) => { listeners.add(listener); return () => { listeners.delete(listener); }; }, publish: (value: VideoMetrics) => { current = value; listeners.forEach(fn => fn()); } };
+
+// Current gallery preview decision only; no customer data or persistent state.
+let previewReason = 'No product gallery open';
+const previewListeners = new Set<() => void>();
+export const videoPreviewMetrics = {
+  getSnapshot: () => previewReason,
+  subscribe: (listener:()=>void) => { previewListeners.add(listener); return ()=>{previewListeners.delete(listener);}; },
+  publish: (reason:string) => { if (previewReason!==reason) {previewReason=reason;previewListeners.forEach(listener=>listener());} },
+};

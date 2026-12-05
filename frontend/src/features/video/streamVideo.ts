@@ -33,8 +33,8 @@ function ahead(video: HTMLVideoElement) {
   return 0;
 }
 export type AppendedFragment = { index: number; quality: VideoQuality; startSeconds: number; endSeconds: number; mediaBytes: number; initBytes: number; predictive: boolean };
-/** One user-started clip, one in-flight download, sequential aligned fragments. No persistent cache. */
-export function streamVideo(video: HTMLVideoElement, manifest: VideoManifest, product: string, origin: string, signals: () => VideoSignals, wantsPlayback: () => boolean, onAppend?: (fragment: AppendedFragment) => void) {
+/** One admitted clip, one in-flight download, sequential aligned fragments. No persistent cache. */
+export function streamVideo(video: HTMLVideoElement, manifest: VideoManifest, product: string, origin: string, signals: () => VideoSignals, wantsPlayback: () => boolean, onAppend?: (fragment: AppendedFragment) => void, onAutoplayBlocked?: () => void) {
   const lifetime = new AbortController(); const signal = lifetime.signal;
   const started = performance.now(); let metrics: VideoMetrics = {...initialVideoMetrics,active:true,product,duration:manifest.duration,state:'Preparing video'};
   let source: MediaSource | null = null; let url: string | null = null; let buffer: SourceBuffer | null = null;
@@ -105,7 +105,7 @@ export function streamVideo(video: HTMLVideoElement, manifest: VideoManifest, pr
       onAppend?.({index:next,quality:policy.quality,startSeconds:next*manifest.segmentSeconds,endSeconds:Math.min(manifest.duration,(next+1)*manifest.segmentSeconds),mediaBytes:fragment.byteLength,initBytes:init?.byteLength??0,predictive});
       const switches=metrics.switches+(current!==null && changed ? 1:0); current=policy.quality; next++; replacementIndex=-1;
       update({appendedQuality:current,fragments:next,switches,predictiveFragments:metrics.predictiveFragments+(predictive?1:0),appendedBytes:metrics.appendedBytes+attemptBytes,forecastQualityFragments:metrics.forecastQualityFragments+(policy.predictive?1:0)});
-      if (video.paused && wantsPlayback()) void video.play().catch(()=>update({state:'Press play to continue'}));
+      if (video.paused && wantsPlayback()) void video.play().catch(()=>{if (!signal.aborted && wantsPlayback()) {update({state:'Press play to continue'});onAutoplayBlocked?.();}});
     } catch {
       if (!signal.aborted) {
         if (t.appending) error();

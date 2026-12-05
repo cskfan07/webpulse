@@ -1,11 +1,11 @@
 import type { EngineSnapshot, ImageQuality } from '@webpulse/core';
 import { SaveProduct } from '../saved/SavedProductsPage';
 import { AddToCart } from '../shopping/AddToCart';
-import { ProductGallery } from './ProductGallery';
+import { ProductGallery, type PreviewVisit } from './ProductGallery';
 import { formatPrice } from './productFormatting';
 import type { useProductDetails } from './useProductDetails';
 
-export function ProductDetailsPage({ detail, quality, signedIn, snapshot }: { detail: ReturnType<typeof useProductDetails>; quality: ImageQuality; signedIn: boolean; snapshot: EngineSnapshot }) {
+export function ProductDetailsPage({ detail, quality, signedIn, snapshot, allowAutoplay, previewVisit }: { detail: ReturnType<typeof useProductDetails>; quality: ImageQuality; signedIn: boolean; snapshot: EngineSnapshot; allowAutoplay: boolean; previewVisit: PreviewVisit }) {
   const { product, error, cachedAt, retry } = detail;
   return <section id="product-details" className="product-detail" aria-labelledby="detail-title" tabIndex={-1}>
     <nav className="detail-breadcrumb" aria-label="Breadcrumb"><a href="#top">Home</a><span>/</span><a href="#catalog">Collection</a>{product && <><span>/</span><span>{product.name}</span></>}</nav>
@@ -14,7 +14,7 @@ export function ProductDetailsPage({ detail, quality, signedIn, snapshot }: { de
       : <>
         {cachedAt !== null && <div className="catalog-refresh-notice" role="status"><span>Offline product copy · {new Date(cachedAt).toLocaleTimeString()}. Stock and price require server verification.</span><button className="text-link" onClick={retry}>Refresh now</button></div>}
         <div className="detail-layout">
-          <ProductGallery key={product.id} product={product} quality={quality} snapshot={snapshot} />
+          <ProductGallery key={product.id} product={product} quality={quality} snapshot={snapshot} allowAutoplay={allowAutoplay} previewVisit={previewVisit} />
           <div className="detail-copy">
             <span className="eyebrow">{product.category}</span>
             <h1 id="detail-title">{product.name}</h1>

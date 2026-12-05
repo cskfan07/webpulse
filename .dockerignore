@@ -14,3 +14,14 @@
 benchmark-results
 backend/media/upload-*.webp
 backend/media/video/upload-*
+
+**/client_secret*.json
+**/webpulse_gmail_client.json
+**/token.json
+**/*.pem
+**/*.key
+**/*.log
+**/*.zip
+**/*.patch
+backend/init.mp4
+backend/seg-*.m4s

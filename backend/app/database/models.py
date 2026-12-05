@@ -15,3 +15,6 @@ __all__ += ["ProductPresentation", "AdminSession"]
 
 from app.modules.accounts.models import SavedProducts, AccountActionReceipt
 __all__ += ['SavedProducts', 'AccountActionReceipt']
+
+from app.modules.accounts.models import AuthChallenge, SecurityCounter
+__all__ += ["AuthChallenge", "SecurityCounter"]

@@ -1,5 +1,6 @@
 import hashlib
 import json
+import time
 from fastapi import HTTPException
 from sqlalchemy import delete, select, update
 from sqlalchemy.orm import Session
@@ -12,7 +13,7 @@ from .schemas import CheckoutInput, OrderOutput, OrderLine
 
 
 def fingerprint(data: CheckoutInput) -> str:
-    canonical = json.dumps(data.model_dump(exclude={'idempotency_key'}), sort_keys=True)
+    canonical = json.dumps(data.model_dump(exclude={'idempotency_key'}, exclude_none=True), sort_keys=True)
     return hashlib.sha256(canonical.encode()).hexdigest()
 
 
@@ -20,6 +21,8 @@ def serialize_order(db: Session, order: Order) -> OrderOutput:
     items = db.scalars(select(OrderItem).where(OrderItem.order_id == order.id).order_by(OrderItem.product_id))
     return OrderOutput(id=order.id, status=order.status, total_inr=order.total_inr,
                        delivery_address=order.delivery_address,
+                       payment_method=order.payment_method, payment_status=order.payment_status,
+                       cancellation_reason=order.cancellation_reason,
                        items=[OrderLine(product_id=i.product_id, quantity=i.quantity,
                                         unit_price_inr=i.unit_price_inr) for i in items])
 
@@ -34,9 +37,12 @@ def checkout(db: Session, customer_id: int, data: CheckoutInput) -> OrderOutput:
     identity = fingerprint(data)
     prior = db.scalar(select(Order).where(Order.customer_id == customer_id, Order.idempotency_key == data.idempotency_key))
     if prior:
+        # Missing payment method is accepted only for a matching legacy replay.
         if prior.checkout_fingerprint != identity:
             raise HTTPException(409, 'Checkout key already used for different details')
         return serialize_order(db, prior)
+    if data.payment_method != 'cod':
+        raise HTTPException(409, 'Refresh the storefront and select Cash on Delivery before placing an order.')
     cart = find_cart(db, customer_id)
     if not cart or cart.version != data.cart_version:
         raise HTTPException(409, 'Cart changed. Review it before checkout.')
@@ -59,7 +65,8 @@ def checkout(db: Session, customer_id: int, data: CheckoutInput) -> OrderOutput:
         if result.rowcount != 1:
             raise HTTPException(409, 'Stock changed. Review your cart.')
     order = Order(customer_id=customer_id, idempotency_key=data.idempotency_key,
-                  checkout_fingerprint=identity, status='confirmed_demo', total_inr=total,
+                  checkout_fingerprint=identity, status='confirmed', total_inr=total,
+                  payment_method='cod', payment_status='pending', created_at=int(time.time()), updated_at=int(time.time()),
                   delivery_address={field: getattr(address, field) for field in ('recipient', 'street', 'city', 'postal_code')})
     db.add(order)
     db.flush()

@@ -1,4 +1,4 @@
-from sqlalchemy import CheckConstraint, ForeignKey, Integer, String, UniqueConstraint, JSON
+from sqlalchemy import BigInteger, CheckConstraint, ForeignKey, Integer, String, UniqueConstraint, JSON
 from sqlalchemy.orm import Mapped, mapped_column
 from app.database.base import Base
 
@@ -14,6 +14,12 @@ class Order(Base):
     customer_id: Mapped[int] = mapped_column(ForeignKey("customers.id"), index=True)
     idempotency_key: Mapped[str] = mapped_column(String(128))
     status: Mapped[str] = mapped_column(String(32), default="pending", server_default="pending")
+    payment_method: Mapped[str] = mapped_column(String(16), default="demo", server_default="demo")
+    payment_status: Mapped[str] = mapped_column(String(16), default="not_applicable", server_default="not_applicable")
+    version: Mapped[int] = mapped_column(Integer, default=1, server_default="1")
+    created_at: Mapped[int | None] = mapped_column(BigInteger, nullable=True)
+    updated_at: Mapped[int | None] = mapped_column(BigInteger, nullable=True)
+    cancellation_reason: Mapped[str | None] = mapped_column(String(300), nullable=True)
     total_inr: Mapped[int] = mapped_column(Integer)
     checkout_fingerprint: Mapped[str | None] = mapped_column(String(64), nullable=True)
     delivery_address: Mapped[dict[str, str] | None] = mapped_column(JSON, nullable=True)

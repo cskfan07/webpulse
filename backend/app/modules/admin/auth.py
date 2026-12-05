@@ -8,6 +8,7 @@ from sqlalchemy import delete
 from sqlalchemy.orm import Session
 from app.modules.accounts.security import secure_cookie, token_digest, verify_password
 from .models import AdminSession
+from app.modules.accounts import hardening
 from .videos import MAX_VIDEO_REQUEST
 
 COOKIE = 'webpulse_admin'
@@ -23,6 +24,8 @@ def configured_hash() -> str:
 
 
 def credential_version(value: str) -> str:
+    if hardening.enabled():
+        value += ":totp:" + hashlib.sha256(hardening.totp_key()).hexdigest()
     return hashlib.sha256(value.encode()).hexdigest()
 
 
@@ -63,9 +66,12 @@ def require_admin(request: Request, db: Session) -> AdminSession:
     return row
 
 
-def sign_in(request: Request, db: Session, password: str, response: Response) -> bool:
+def sign_in(request: Request, db: Session, password: str, response: Response, code: str = "") -> bool:
     encoded = configured_hash()
     if not 12 <= len(password) <= 128 or not verify_password(password, encoded):
+        return False
+    if hardening.enabled() and not hardening.verify_admin_totp(code):
+        hardening.audit("admin_totp_rejected")
         return False
     old = current_session(request, db)
     if old:

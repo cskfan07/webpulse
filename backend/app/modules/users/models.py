@@ -1,4 +1,4 @@
-from sqlalchemy import Boolean, String, true
+from sqlalchemy import BigInteger, Boolean, String, true
 from sqlalchemy.orm import Mapped, mapped_column
 from app.database.base import Base
 
@@ -11,3 +11,4 @@ class Customer(Base):
     display_name: Mapped[str] = mapped_column(String(120))
     password_hash: Mapped[str] = mapped_column(String(512))
     is_active: Mapped[bool] = mapped_column(Boolean, default=True, server_default=true())
+    email_verified_at: Mapped[int | None] = mapped_column(BigInteger, nullable=True)

@@ -17,4 +17,5 @@ import './styles/network-lab.css';
 import './styles/storefront-refinement.css';
 import './styles/monitor-refinement.css';
 import './styles/product-video.css';
+import './styles/intelligence-workspace.css';
 createRoot(document.getElementById('root')!).render(<App />);

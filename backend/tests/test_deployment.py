@@ -40,7 +40,10 @@ def test_deploy_configuration(monkeypatch):
     for key, value in values.items(): monkeypatch.setenv(key, value)
     monkeypatch.delenv('WEBPULSE_PUBLIC_ORIGIN', raising=False)
     for key in ('WEBPULSE_ALLOWED_ORIGINS','WEBPULSE_ADMIN_ORIGIN','WEBPULSE_SECURE_COOKIE','WEBPULSE_SERVE_STOREFRONT'):
+        monkeypatch.setenv(key, '')
         monkeypatch.delenv(key, raising=False)
+    from app.modules.accounts import hardening
+    monkeypatch.setattr(hardening, 'validate_config', lambda: None)
     deploy.configure()
     import os
     assert os.environ['WEBPULSE_ADMIN_ORIGIN'] == os.environ['WEBPULSE_ALLOWED_ORIGINS'] == values['RENDER_EXTERNAL_URL']

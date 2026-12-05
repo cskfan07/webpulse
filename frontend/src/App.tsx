@@ -1,7 +1,7 @@
 import { SavedProductsProvider } from './features/saved/SavedProductsProvider';
 import { SavedProductsPage } from './features/saved/SavedProductsPage';
 import { CartRecoveryProvider } from './features/recovery/CartRecoveryProvider';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
 import { Hero } from './features/storefront/Hero';
@@ -32,6 +32,8 @@ export default function App() {
   const [maxPrice, setMaxPrice] = useState('');
   const [inStockOnly, setInStockOnly] = useState(false);
   const { hash, productId } = useHashRoute();
+  // A private account subtree remount must not re-arm an automatic public preview.
+  const previewVisit = useMemo(()=>({consumed:false}),[productId]);
   // Public detail requests must not restart when the private account subtree resets.
   const detail = useProductDetails(productId);
   const accountOpen = hash === '#account';
@@ -78,7 +80,7 @@ export default function App() {
     <Header snapshot={snapshot} onChange={setOptimization} query={query} onSearch={search} signedIn={Boolean(account.customer)} onOpenMonitor={openMonitor} monitorOpen={monitorOpen} />
     <main id="top" className="container">
       <PrivatePages key={account.customer?.id ?? "guest"} account={account} hash={hash} enabled={snapshot.optimizationEnabled} automatic={snapshot.latestSample?.reachable === true && snapshot.prediction.state === "healthy" && !snapshot.forecast.preventiveActionRecommended} />
-      {productId && <ProductDetailsPage key={`${productId}:${account.customer?.id ?? 'guest'}`} detail={detail} snapshot={snapshot} quality={quality} signedIn={Boolean(account.customer)} />}
+      {productId && <ProductDetailsPage key={`${productId}:${account.customer?.id ?? 'guest'}`} detail={detail} snapshot={snapshot} quality={quality} signedIn={Boolean(account.customer)} allowAutoplay={!monitorOpen} previewVisit={previewVisit} />}
       {shoppingOpen && (account.customer ? (hash === '#cart' ? <CartPage key={account.customer.id} /> : hash === '#saved' ? <SavedProductsPage names={Object.fromEntries(catalog.products.map(p => [p.id, p.name]))} /> : null) : account.loading ? <p role="status">Checking your account…</p> : <section id={hash.slice(1)} className="shopping-page" tabIndex={-1}><h1>Sign in to continue</h1><p>Reconnect to verify your account and recover pending changes.</p><a className="shopping-primary" href="#account">My account</a></section>)}
       <div hidden={storefrontHidden}>
         <Hero onOpenMonitor={openMonitor} />

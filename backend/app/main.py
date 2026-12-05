@@ -5,6 +5,8 @@ from starlette.exceptions import HTTPException as StarletteHTTPException
 from fastapi.responses import JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
 from .core.media_storage import MediaFiles
+from .modules.accounts.hardening import enabled as hardened_auth
+from .modules.accounts.security import secure_cookie as secure_cookie_for_headers
 from sqlalchemy.exc import OperationalError
 from .database.errors import database_unavailable
 from .core.config import ALLOWED_ORIGINS, MEDIA_DIR
@@ -54,10 +56,22 @@ async def safe_validation_error(request: Request, exc: RequestValidationError):
 
 @app.middleware("http")
 async def private_response_policy(request, call_next):
+    if hardened_auth() and request.method in ('POST','PUT','PATCH','DELETE') and request.url.path.startswith(('/api/account','/api/cart','/api/orders')):
+        length = request.headers.get('content-length', '0')
+        if request.headers.get('transfer-encoding') or not length.isascii() or not length.isdigit() or len(length) > 8 or int(length) > 32768 or (request.headers.get('content-type', '').startswith('application/json') and request.method in ('POST','PUT','PATCH') and 'content-length' not in request.headers):
+            return JSONResponse(status_code=413, content={'detail':'Request too large'}, headers={'Cache-Control':'no-store'})
     response = await call_next(request)
+    if hardened_auth() and not request.url.path.startswith('/admin'):
+        response.headers['Content-Security-Policy'] = "default-src 'self'; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; connect-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; worker-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"
+        response.headers['X-Content-Type-Options'] = 'nosniff'
+        response.headers['Referrer-Policy'] = 'strict-origin-when-cross-origin'
+        if secure_cookie_for_headers():
+            response.headers['Strict-Transport-Security'] = 'max-age=31536000'
     if request.url.path.startswith(("/api/account", "/api/cart", "/api/orders", "/admin")):
         response.headers["Cache-Control"] = "no-store"
     if request.url.path.startswith("/admin"):
+        if hardened_auth() and secure_cookie_for_headers():
+            response.headers['Strict-Transport-Security'] = 'max-age=31536000'
         response.headers["Content-Security-Policy"] = f"default-src 'none'; script-src 'sha256-{MEDIA_SCRIPT_HASH}'; style-src 'unsafe-inline'; img-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'none'"
         response.headers["X-Content-Type-Options"] = "nosniff"
         # Native POST forms can emit Origin: null under no-referrer.
