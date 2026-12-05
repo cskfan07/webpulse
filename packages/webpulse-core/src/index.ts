@@ -1,3 +1,22 @@
 export { WebPulse } from './WebPulse.js';
 export type { MonitorOptions } from './monitoring/NetworkMonitor.js';
 export type { EngineSnapshot, NetworkSample, Prediction, Strategy, ImageQuality } from './types/engine.js';
+export type { BandwidthSample, ResourceObservation, NetworkSignals } from './types/network.js';
+
+export type { ConnectivityForecast, ForecastPoint, ForecastEvaluation, ForecastHorizon, ForecastConfidence } from './types/forecast.js';
+export { DEGRADATION_RESPONSE_MS } from './prediction/ForecastConfig.js';
+export { ProactiveMediaManager } from './resources/ProactiveMediaManager.js';
+export type { PrefetchStatus } from './resources/ProactiveMediaManager.js';
+export type { MediaCandidate, ResourcePlan } from './resources/ResourceBudget.js';
+export { AdaptiveRequestScheduler, DeferredRequestError } from './requests/AdaptiveRequestScheduler.js';
+export type { RequestPriority, RequestSchedulerStatus, RequestSchedulerOptions } from './requests/AdaptiveRequestScheduler.js';
+export { AdaptiveCatalogSync } from './sync/AdaptiveCatalogSync.js';
+export type { CatalogSyncStatus } from './sync/AdaptiveCatalogSync.js';
+export { catalogSyncPolicy, BASELINE_SYNC_MS, STALE_CATALOG_MS } from './sync/CatalogSyncPolicy.js';
+export type { SyncContext, SyncPolicy, SyncPolicies } from './sync/CatalogSyncPolicy.js';
+export { compressionPolicy } from './compression/CompressionPolicy.js';
+export type { PublicEncoding, CompressionPolicy } from './compression/CompressionPolicy.js';
+export { PublicCompressionTracker, readCompressionMeasurement } from './compression/PublicCompressionTracker.js';
+export type { CompressionMeasurement, CompressionStatus } from './compression/PublicCompressionTracker.js';
+export { computationPolicy, MAX_LOCAL_CATALOG_ITEMS, MAX_LOCAL_CATALOG_AGE_MS } from './computation/ComputationPolicy.js';
+export type { ComputationPolicy, ComputationContext, ComputationLocation } from './computation/ComputationPolicy.js';

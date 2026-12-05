@@ -1,0 +1,20 @@
+.network-lab { display:grid; gap:9px; padding:12px 0 15px; border-bottom:1px solid var(--border); margin-bottom:14px; font-size:.78rem; }
+.lab-heading,.lab-progress { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.lab-heading h3 { font-size:1rem; letter-spacing:-.02em; }
+.lab-heading span { font-size:.59rem; color:var(--muted); letter-spacing:.1em; font-weight:700; }
+.network-lab p,.network-lab dt { color:var(--muted); line-height:1.45; }
+.network-lab label { font-weight:650; }
+.network-lab select,.network-lab button { padding:8px; border:1px solid var(--border); background:white; border-radius:3px; color:var(--ink); min-width:0; }
+.lab-controls { display:grid; grid-template-columns:2fr 1fr; gap:8px; }
+.lab-controls button:first-child { background:var(--accent); color:white; border-color:var(--accent); }
+.network-lab button:disabled { opacity:.55; cursor:not-allowed; }
+.network-lab progress { width:100%; height:7px; accent-color:var(--accent); }
+.lab-measures { margin:0; display:grid; gap:0; }
+.lab-measures div { display:flex; justify-content:space-between; gap:10px; border-bottom:1px solid var(--border); padding:6px 0; }
+.lab-measures dd { margin:0; font-weight:650; font-variant-numeric:tabular-nums; }
+.network-lab details summary { cursor:pointer; font-weight:650; }
+.network-lab ol { list-style:none; padding:0; margin:8px 0; display:grid; gap:6px; }
+.network-lab li { display:grid; grid-template-columns:36px 1fr; gap:6px; }
+.network-lab time { color:var(--muted); font-variant-numeric:tabular-nums; }
+.network-lab .lab-error { color:#a53e2b; }
+.network-lab .lab-note { font-size:.68rem; }

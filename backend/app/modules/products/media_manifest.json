@@ -1,0 +1,1218 @@
+{
+  "headphones": [
+    {
+      "id": "overview",
+      "label": "Overview",
+      "high": {
+        "path": "/media/headphones-high.webp",
+        "width": 960,
+        "height": 600,
+        "bytes": 7002,
+        "mime_type": "image/webp"
+      },
+      "low": {
+        "path": "/media/headphones-low.webp",
+        "width": 240,
+        "height": 150,
+        "bytes": 812,
+        "mime_type": "image/webp"
+      }
+    },
+    {
+      "id": "detail",
+      "label": "Detail crop",
+      "high": {
+        "path": "/media/headphones-detail-high.webp",
+        "width": 720,
+        "height": 450,
+        "bytes": 6230,
+        "mime_type": "image/webp"
+      },
+      "low": {
+        "path": "/media/headphones-detail-low.webp",
+        "width": 180,
+        "height": 112,
+        "bytes": 916,
+        "mime_type": "image/webp"
+      }
+    }
+  ],
+  "keyboard": [
+    {
+      "id": "overview",
+      "label": "Overview",
+      "high": {
+        "path": "/media/keyboard-high.webp",
+        "width": 960,
+        "height": 600,
+        "bytes": 7182,
+        "mime_type": "image/webp"
+      },
+      "low": {
+        "path": "/media/keyboard-low.webp",
+        "width": 240,
+        "height": 150,
+        "bytes": 968,
+        "mime_type": "image/webp"
+      }
+    },
+    {
+      "id": "detail",
+      "label": "Detail crop",
+      "high": {
+        "path": "/media/keyboard-detail-high.webp",
+        "width": 720,
+        "height": 450,
+        "bytes": 6600,
+        "mime_type": "image/webp"
+      },
+      "low": {
+        "path": "/media/keyboard-detail-low.webp",
+        "width": 180,
+        "height": 112,
+        "bytes": 1418,
+        "mime_type": "image/webp"
+      }
+    }
+  ],
+  "laptop": [
+    {
+      "id": "overview",
+      "label": "Overview",
+      "high": {
+        "path": "/media/laptop-high.webp",
+        "width": 960,
+        "height": 600,
+        "bytes": 5064,
+        "mime_type": "image/webp"
+      },
+      "low": {
+        "path": "/media/laptop-low.webp",
+        "width": 240,
+        "height": 150,
+        "bytes": 574,
+        "mime_type": "image/webp"
+      }
+    },
+    {
+      "id": "detail",
+      "label": "Detail crop",
+      "high": {
+        "path": "/media/laptop-detail-high.webp",
+        "width": 720,
+        "height": 450,
+        "bytes": 3258,
+        "mime_type": "image/webp"
+      },
+      "low": {
+        "path": "/media/laptop-detail-low.webp",
+        "width": 180,
+        "height": 112,
+        "bytes": 526,
+        "mime_type": "image/webp"
+      }
+    }
+  ],
+  "monitor": [
+    {
+      "id": "overview",
+      "label": "Overview",
+      "high": {
+        "path": "/media/monitor-high.webp",
+        "width": 960,
+        "height": 600,
+        "bytes": 4706,
+        "mime_type": "image/webp"
+      },
+      "low": {
+        "path": "/media/monitor-low.webp",
+        "width": 240,
+        "height": 150,
+        "bytes": 586,
+        "mime_type": "image/webp"
+      }
+    },
+    {
+      "id": "detail",
+      "label": "Detail crop",
+      "high": {
+        "path": "/media/monitor-detail-high.webp",
+        "width": 720,
+        "height": 450,
+        "bytes": 3012,
+        "mime_type": "image/webp"
+      },
+      "low": {
+        "path": "/media/monitor-detail-low.webp",
+        "width": 180,
+        "height": 112,
+        "bytes": 474,
+        "mime_type": "image/webp"
+      }
+    }
+  ],
+  "fieldbook-air": [
+    {
+      "id": "overview",
+      "label": "Overview",
+      "high": {
+        "path": "/media/fieldbook-air-high.webp",
+        "width": 960,
+        "height": 600,
+        "bytes": 8110,
+        "mime_type": "image/webp"
+      },
+      "low": {
+        "path": "/media/fieldbook-air-low.webp",
+        "width": 240,
+        "height": 150,
+        "bytes": 1122,
+        "mime_type": "image/webp"
+      }
+    },
+    {
+      "id": "detail",
+      "label": "Detail crop",
+      "high": {
+        "path": "/media/fieldbook-air-detail-high.webp",
+        "width": 720,
+        "height": 450,
+        "bytes": 8704,
+        "mime_type": "image/webp"
+      },
+      "low": {
+        "path": "/media/fieldbook-air-detail-low.webp",
+        "width": 180,
+        "height": 112,
+        "bytes": 1200,
+        "mime_type": "image/webp"
+      }
+    }
+  ],
+  "forge-15": [
+    {
+      "id": "overview",
+      "label": "Overview",
+      "high": {
+        "path": "/media/forge-15-high.webp",
+        "width": 960,
+        "height": 600,
+        "bytes": 9864,
+        "mime_type": "image/webp"
+      },
+      "low": {
+        "path": "/media/forge-15-low.webp",
+        "width": 240,
+        "height": 150,
+        "bytes": 1216,
+        "mime_type": "image/webp"
+      }
+    },
+    {
+      "id": "detail",
+      "label": "Detail crop",
+      "high": {
+        "path": "/media/forge-15-detail-high.webp",
+        "width": 720,
+        "height": 450,
+        "bytes": 10854,
+        "mime_type": "image/webp"
+      },
+      "low": {
+        "path": "/media/forge-15-detail-low.webp",
+        "width": 180,
+        "height": 112,
+        "bytes": 1306,
+        "mime_type": "image/webp"
+      }
+    }
+  ],
+  "studio-16": [
+    {
+      "id": "overview",
+      "label": "Overview",
+      "high": {
+        "path": "/media/studio-16-high.webp",
+        "width": 960,
+        "height": 600,
+        "bytes": 8698,
+        "mime_type": "image/webp"
+      },
+      "low": {
+        "path": "/media/studio-16-low.webp",
+        "width": 240,
+        "height": 150,
+        "bytes": 1122,
+        "mime_type": "image/webp"
+      }
+    },
+    {
+      "id": "detail",
+      "label": "Detail crop",
+      "high": {
+        "path": "/media/studio-16-detail-high.webp",
+        "width": 720,
+        "height": 450,
+        "bytes": 9216,
+        "mime_type": "image/webp"
+      },
+      "low": {
+        "path": "/media/studio-16-detail-low.webp",
+        "width": 180,
+        "height": 112,
+        "bytes": 1180,
+        "mime_type": "image/webp"
+      }
+    }
+  ],
+  "echo-buds": [
+    {
+      "id": "overview",
+      "label": "Overview",
+      "high": {
+        "path": "/media/echo-buds-high.webp",
+        "width": 960,
+        "height": 600,
+        "bytes": 6950,
+        "mime_type": "image/webp"
+      },
+      "low": {
+        "path": "/media/echo-buds-low.webp",
+        "width": 240,
+        "height": 150,
+        "bytes": 786,
+        "mime_type": "image/webp"
+      }
+    },
+    {
+      "id": "detail",
+      "label": "Detail crop",
+      "high": {
+        "path": "/media/echo-buds-detail-high.webp",
+        "width": 720,
+        "height": 450,
+        "bytes": 7448,
+        "mime_type": "image/webp"
+      },
+      "low": {
+        "path": "/media/echo-buds-detail-low.webp",
+        "width": 180,
+        "height": 112,
+        "bytes": 888,
+        "mime_type": "image/webp"
+      }
+    }
+  ],
+  "room-speaker": [
+    {
+      "id": "overview",
+      "label": "Overview",
+      "high": {
+        "path": "/media/room-speaker-high.webp",
+        "width": 960,
+        "height": 600,
+        "bytes": 17480,
+        "mime_type": "image/webp"
+      },
+      "low": {
+        "path": "/media/room-speaker-low.webp",
+        "width": 240,
+        "height": 150,
+        "bytes": 1146,
+        "mime_type": "image/webp"
+      }
+    },
+    {
+      "id": "detail",
+      "label": "Detail crop",
+      "high": {
+        "path": "/media/room-speaker-detail-high.webp",
+        "width": 720,
+        "height": 450,
+        "bytes": 28874,
+        "mime_type": "image/webp"
+      },
+      "low": {
+        "path": "/media/room-speaker-detail-low.webp",
+        "width": 180,
+        "height": 112,
+        "bytes": 2240,
+        "mime_type": "image/webp"
+      }
+    }
+  ],
+  "studio-headset": [
+    {
+      "id": "overview",
+      "label": "Overview",
+      "high": {
+        "path": "/media/studio-headset-high.webp",
+        "width": 960,
+        "height": 600,
+        "bytes": 9526,
+        "mime_type": "image/webp"
+      },
+      "low": {
+        "path": "/media/studio-headset-low.webp",
+        "width": 240,
+        "height": 150,
+        "bytes": 1042,
+        "mime_type": "image/webp"
+      }
+    },
+    {
+      "id": "detail",
+      "label": "Detail crop",
+      "high": {
+        "path": "/media/studio-headset-detail-high.webp",
+        "width": 720,
+        "height": 450,
+        "bytes": 10348,
+        "mime_type": "image/webp"
+      },
+      "low": {
+        "path": "/media/studio-headset-detail-low.webp",
+        "width": 180,
+        "height": 112,
+        "bytes": 1196,
+        "mime_type": "image/webp"
+      }
+    }
+  ],
+  "frame-24": [
+    {
+      "id": "overview",
+      "label": "Overview",
+      "high": {
+        "path": "/media/frame-24-high.webp",
+        "width": 960,
+        "height": 600,
+        "bytes": 5900,
+        "mime_type": "image/webp"
+      },
+      "low": {
+        "path": "/media/frame-24-low.webp",
+        "width": 240,
+        "height": 150,
+        "bytes": 820,
+        "mime_type": "image/webp"
+      }
+    },
+    {
+      "id": "detail",
+      "label": "Detail crop",
+      "high": {
+        "path": "/media/frame-24-detail-high.webp",
+        "width": 720,
+        "height": 450,
+        "bytes": 5406,
+        "mime_type": "image/webp"
+      },
+      "low": {
+        "path": "/media/frame-24-detail-low.webp",
+        "width": 180,
+        "height": 112,
+        "bytes": 786,
+        "mime_type": "image/webp"
+      }
+    }
+  ],
+  "arc-32": [
+    {
+      "id": "overview",
+      "label": "Overview",
+      "high": {
+        "path": "/media/arc-32-high.webp",
+        "width": 960,
+        "height": 600,
+        "bytes": 6120,
+        "mime_type": "image/webp"
+      },
+      "low": {
+        "path": "/media/arc-32-low.webp",
+        "width": 240,
+        "height": 150,
+        "bytes": 806,
+        "mime_type": "image/webp"
+      }
+    },
+    {
+      "id": "detail",
+      "label": "Detail crop",
+      "high": {
+        "path": "/media/arc-32-detail-high.webp",
+        "width": 720,
+        "height": 450,
+        "bytes": 5506,
+        "mime_type": "image/webp"
+      },
+      "low": {
+        "path": "/media/arc-32-detail-low.webp",
+        "width": 180,
+        "height": 112,
+        "bytes": 826,
+        "mime_type": "image/webp"
+      }
+    }
+  ],
+  "canvas-28": [
+    {
+      "id": "overview",
+      "label": "Overview",
+      "high": {
+        "path": "/media/canvas-28-high.webp",
+        "width": 960,
+        "height": 600,
+        "bytes": 6052,
+        "mime_type": "image/webp"
+      },
+      "low": {
+        "path": "/media/canvas-28-low.webp",
+        "width": 240,
+        "height": 150,
+        "bytes": 830,
+        "mime_type": "image/webp"
+      }
+    },
+    {
+      "id": "detail",
+      "label": "Detail crop",
+      "high": {
+        "path": "/media/canvas-28-detail-high.webp",
+        "width": 720,
+        "height": 450,
+        "bytes": 5548,
+        "mime_type": "image/webp"
+      },
+      "low": {
+        "path": "/media/canvas-28-detail-low.webp",
+        "width": 180,
+        "height": 112,
+        "bytes": 822,
+        "mime_type": "image/webp"
+      }
+    }
+  ],
+  "glide-mouse": [
+    {
+      "id": "overview",
+      "label": "Overview",
+      "high": {
+        "path": "/media/glide-mouse-high.webp",
+        "width": 960,
+        "height": 600,
+        "bytes": 5910,
+        "mime_type": "image/webp"
+      },
+      "low": {
+        "path": "/media/glide-mouse-low.webp",
+        "width": 240,
+        "height": 150,
+        "bytes": 640,
+        "mime_type": "image/webp"
+      }
+    },
+    {
+      "id": "detail",
+      "label": "Detail crop",
+      "high": {
+        "path": "/media/glide-mouse-detail-high.webp",
+        "width": 720,
+        "height": 450,
+        "bytes": 5810,
+        "mime_type": "image/webp"
+      },
+      "low": {
+        "path": "/media/glide-mouse-detail-low.webp",
+        "width": 180,
+        "height": 112,
+        "bytes": 710,
+        "mime_type": "image/webp"
+      }
+    }
+  ],
+  "link-hub": [
+    {
+      "id": "overview",
+      "label": "Overview",
+      "high": {
+        "path": "/media/link-hub-high.webp",
+        "width": 960,
+        "height": 600,
+        "bytes": 5150,
+        "mime_type": "image/webp"
+      },
+      "low": {
+        "path": "/media/link-hub-low.webp",
+        "width": 240,
+        "height": 150,
+        "bytes": 718,
+        "mime_type": "image/webp"
+      }
+    },
+    {
+      "id": "detail",
+      "label": "Detail crop",
+      "high": {
+        "path": "/media/link-hub-detail-high.webp",
+        "width": 720,
+        "height": 450,
+        "bytes": 4548,
+        "mime_type": "image/webp"
+      },
+      "low": {
+        "path": "/media/link-hub-detail-low.webp",
+        "width": 180,
+        "height": 112,
+        "bytes": 692,
+        "mime_type": "image/webp"
+      }
+    }
+  ],
+  "vault-ssd": [
+    {
+      "id": "overview",
+      "label": "Overview",
+      "high": {
+        "path": "/media/vault-ssd-high.webp",
+        "width": 960,
+        "height": 600,
+        "bytes": 4564,
+        "mime_type": "image/webp"
+      },
+      "low": {
+        "path": "/media/vault-ssd-low.webp",
+        "width": 240,
+        "height": 150,
+        "bytes": 546,
+        "mime_type": "image/webp"
+      }
+    },
+    {
+      "id": "detail",
+      "label": "Detail crop",
+      "high": {
+        "path": "/media/vault-ssd-detail-high.webp",
+        "width": 720,
+        "height": 450,
+        "bytes": 3968,
+        "mime_type": "image/webp"
+      },
+      "low": {
+        "path": "/media/vault-ssd-detail-low.webp",
+        "width": 180,
+        "height": 112,
+        "bytes": 518,
+        "mime_type": "image/webp"
+      }
+    }
+  ],
+  "orbit-lite": [
+    {
+      "id": "overview",
+      "label": "Overview",
+      "high": {
+        "path": "/media/orbit-lite-high.webp",
+        "width": 960,
+        "height": 600,
+        "bytes": 7042,
+        "mime_type": "image/webp"
+      },
+      "low": {
+        "path": "/media/orbit-lite-low.webp",
+        "width": 240,
+        "height": 150,
+        "bytes": 808,
+        "mime_type": "image/webp"
+      }
+    },
+    {
+      "id": "detail",
+      "label": "Detail crop",
+      "high": {
+        "path": "/media/orbit-lite-detail-high.webp",
+        "width": 720,
+        "height": 450,
+        "bytes": 6474,
+        "mime_type": "image/webp"
+      },
+      "low": {
+        "path": "/media/orbit-lite-detail-low.webp",
+        "width": 180,
+        "height": 112,
+        "bytes": 822,
+        "mime_type": "image/webp"
+      }
+    }
+  ],
+  "orbit-plus": [
+    {
+      "id": "overview",
+      "label": "Overview",
+      "high": {
+        "path": "/media/orbit-plus-high.webp",
+        "width": 960,
+        "height": 600,
+        "bytes": 7402,
+        "mime_type": "image/webp"
+      },
+      "low": {
+        "path": "/media/orbit-plus-low.webp",
+        "width": 240,
+        "height": 150,
+        "bytes": 834,
+        "mime_type": "image/webp"
+      }
+    },
+    {
+      "id": "detail",
+      "label": "Detail crop",
+      "high": {
+        "path": "/media/orbit-plus-detail-high.webp",
+        "width": 720,
+        "height": 450,
+        "bytes": 6742,
+        "mime_type": "image/webp"
+      },
+      "low": {
+        "path": "/media/orbit-plus-detail-low.webp",
+        "width": 180,
+        "height": 112,
+        "bytes": 858,
+        "mime_type": "image/webp"
+      }
+    }
+  ],
+  "orbit-pro": [
+    {
+      "id": "overview",
+      "label": "Overview",
+      "high": {
+        "path": "/media/orbit-pro-high.webp",
+        "width": 960,
+        "height": 600,
+        "bytes": 7294,
+        "mime_type": "image/webp"
+      },
+      "low": {
+        "path": "/media/orbit-pro-low.webp",
+        "width": 240,
+        "height": 150,
+        "bytes": 840,
+        "mime_type": "image/webp"
+      }
+    },
+    {
+      "id": "detail",
+      "label": "Detail crop",
+      "high": {
+        "path": "/media/orbit-pro-detail-high.webp",
+        "width": 720,
+        "height": 450,
+        "bytes": 6446,
+        "mime_type": "image/webp"
+      },
+      "low": {
+        "path": "/media/orbit-pro-detail-low.webp",
+        "width": 180,
+        "height": 112,
+        "bytes": 834,
+        "mime_type": "image/webp"
+      }
+    }
+  ],
+  "orbit-mini": [
+    {
+      "id": "overview",
+      "label": "Overview",
+      "high": {
+        "path": "/media/orbit-mini-high.webp",
+        "width": 960,
+        "height": 600,
+        "bytes": 8072,
+        "mime_type": "image/webp"
+      },
+      "low": {
+        "path": "/media/orbit-mini-low.webp",
+        "width": 240,
+        "height": 150,
+        "bytes": 942,
+        "mime_type": "image/webp"
+      }
+    },
+    {
+      "id": "detail",
+      "label": "Detail crop",
+      "high": {
+        "path": "/media/orbit-mini-detail-high.webp",
+        "width": 720,
+        "height": 450,
+        "bytes": 7320,
+        "mime_type": "image/webp"
+      },
+      "low": {
+        "path": "/media/orbit-mini-detail-low.webp",
+        "width": 180,
+        "height": 112,
+        "bytes": 912,
+        "mime_type": "image/webp"
+      }
+    }
+  ],
+  "drift-pad": [
+    {
+      "id": "overview",
+      "label": "Overview",
+      "high": {
+        "path": "/media/drift-pad-high.webp",
+        "width": 960,
+        "height": 600,
+        "bytes": 7880,
+        "mime_type": "image/webp"
+      },
+      "low": {
+        "path": "/media/drift-pad-low.webp",
+        "width": 240,
+        "height": 150,
+        "bytes": 868,
+        "mime_type": "image/webp"
+      }
+    },
+    {
+      "id": "detail",
+      "label": "Detail crop",
+      "high": {
+        "path": "/media/drift-pad-detail-high.webp",
+        "width": 720,
+        "height": 450,
+        "bytes": 8316,
+        "mime_type": "image/webp"
+      },
+      "low": {
+        "path": "/media/drift-pad-detail-low.webp",
+        "width": 180,
+        "height": 112,
+        "bytes": 1020,
+        "mime_type": "image/webp"
+      }
+    }
+  ],
+  "rally-pad": [
+    {
+      "id": "overview",
+      "label": "Overview",
+      "high": {
+        "path": "/media/rally-pad-high.webp",
+        "width": 960,
+        "height": 600,
+        "bytes": 9602,
+        "mime_type": "image/webp"
+      },
+      "low": {
+        "path": "/media/rally-pad-low.webp",
+        "width": 240,
+        "height": 150,
+        "bytes": 1018,
+        "mime_type": "image/webp"
+      }
+    },
+    {
+      "id": "detail",
+      "label": "Detail crop",
+      "high": {
+        "path": "/media/rally-pad-detail-high.webp",
+        "width": 720,
+        "height": 450,
+        "bytes": 10266,
+        "mime_type": "image/webp"
+      },
+      "low": {
+        "path": "/media/rally-pad-detail-low.webp",
+        "width": 180,
+        "height": 112,
+        "bytes": 1206,
+        "mime_type": "image/webp"
+      }
+    }
+  ],
+  "raid-headset": [
+    {
+      "id": "overview",
+      "label": "Overview",
+      "high": {
+        "path": "/media/raid-headset-high.webp",
+        "width": 960,
+        "height": 600,
+        "bytes": 10088,
+        "mime_type": "image/webp"
+      },
+      "low": {
+        "path": "/media/raid-headset-low.webp",
+        "width": 240,
+        "height": 150,
+        "bytes": 1140,
+        "mime_type": "image/webp"
+      }
+    },
+    {
+      "id": "detail",
+      "label": "Detail crop",
+      "high": {
+        "path": "/media/raid-headset-detail-high.webp",
+        "width": 720,
+        "height": 450,
+        "bytes": 10986,
+        "mime_type": "image/webp"
+      },
+      "low": {
+        "path": "/media/raid-headset-detail-low.webp",
+        "width": 180,
+        "height": 112,
+        "bytes": 1300,
+        "mime_type": "image/webp"
+      }
+    }
+  ],
+  "strike-board": [
+    {
+      "id": "overview",
+      "label": "Overview",
+      "high": {
+        "path": "/media/strike-board-high.webp",
+        "width": 960,
+        "height": 600,
+        "bytes": 9014,
+        "mime_type": "image/webp"
+      },
+      "low": {
+        "path": "/media/strike-board-low.webp",
+        "width": 240,
+        "height": 150,
+        "bytes": 1034,
+        "mime_type": "image/webp"
+      }
+    },
+    {
+      "id": "detail",
+      "label": "Detail crop",
+      "high": {
+        "path": "/media/strike-board-detail-high.webp",
+        "width": 720,
+        "height": 450,
+        "bytes": 10302,
+        "mime_type": "image/webp"
+      },
+      "low": {
+        "path": "/media/strike-board-detail-low.webp",
+        "width": 180,
+        "height": 112,
+        "bytes": 1276,
+        "mime_type": "image/webp"
+      }
+    }
+  ],
+  "trail-action": [
+    {
+      "id": "overview",
+      "label": "Overview",
+      "high": {
+        "path": "/media/trail-action-high.webp",
+        "width": 960,
+        "height": 600,
+        "bytes": 7596,
+        "mime_type": "image/webp"
+      },
+      "low": {
+        "path": "/media/trail-action-low.webp",
+        "width": 240,
+        "height": 150,
+        "bytes": 794,
+        "mime_type": "image/webp"
+      }
+    },
+    {
+      "id": "detail",
+      "label": "Detail crop",
+      "high": {
+        "path": "/media/trail-action-detail-high.webp",
+        "width": 720,
+        "height": 450,
+        "bytes": 7858,
+        "mime_type": "image/webp"
+      },
+      "low": {
+        "path": "/media/trail-action-detail-low.webp",
+        "width": 180,
+        "height": 112,
+        "bytes": 924,
+        "mime_type": "image/webp"
+      }
+    }
+  ],
+  "vista-compact": [
+    {
+      "id": "overview",
+      "label": "Overview",
+      "high": {
+        "path": "/media/vista-compact-high.webp",
+        "width": 960,
+        "height": 600,
+        "bytes": 10092,
+        "mime_type": "image/webp"
+      },
+      "low": {
+        "path": "/media/vista-compact-low.webp",
+        "width": 240,
+        "height": 150,
+        "bytes": 1072,
+        "mime_type": "image/webp"
+      }
+    },
+    {
+      "id": "detail",
+      "label": "Detail crop",
+      "high": {
+        "path": "/media/vista-compact-detail-high.webp",
+        "width": 720,
+        "height": 450,
+        "bytes": 10646,
+        "mime_type": "image/webp"
+      },
+      "low": {
+        "path": "/media/vista-compact-detail-low.webp",
+        "width": 180,
+        "height": 112,
+        "bytes": 1288,
+        "mime_type": "image/webp"
+      }
+    }
+  ],
+  "vista-mirror": [
+    {
+      "id": "overview",
+      "label": "Overview",
+      "high": {
+        "path": "/media/vista-mirror-high.webp",
+        "width": 960,
+        "height": 600,
+        "bytes": 8838,
+        "mime_type": "image/webp"
+      },
+      "low": {
+        "path": "/media/vista-mirror-low.webp",
+        "width": 240,
+        "height": 150,
+        "bytes": 920,
+        "mime_type": "image/webp"
+      }
+    },
+    {
+      "id": "detail",
+      "label": "Detail crop",
+      "high": {
+        "path": "/media/vista-mirror-detail-high.webp",
+        "width": 720,
+        "height": 450,
+        "bytes": 8946,
+        "mime_type": "image/webp"
+      },
+      "low": {
+        "path": "/media/vista-mirror-detail-low.webp",
+        "width": 180,
+        "height": 112,
+        "bytes": 1084,
+        "mime_type": "image/webp"
+      }
+    }
+  ],
+  "focus-webcam": [
+    {
+      "id": "overview",
+      "label": "Overview",
+      "high": {
+        "path": "/media/focus-webcam-high.webp",
+        "width": 960,
+        "height": 600,
+        "bytes": 7628,
+        "mime_type": "image/webp"
+      },
+      "low": {
+        "path": "/media/focus-webcam-low.webp",
+        "width": 240,
+        "height": 150,
+        "bytes": 770,
+        "mime_type": "image/webp"
+      }
+    },
+    {
+      "id": "detail",
+      "label": "Detail crop",
+      "high": {
+        "path": "/media/focus-webcam-detail-high.webp",
+        "width": 720,
+        "height": 450,
+        "bytes": 7782,
+        "mime_type": "image/webp"
+      },
+      "low": {
+        "path": "/media/focus-webcam-detail-low.webp",
+        "width": 180,
+        "height": 112,
+        "bytes": 900,
+        "mime_type": "image/webp"
+      }
+    }
+  ],
+  "tempo-band": [
+    {
+      "id": "overview",
+      "label": "Overview",
+      "high": {
+        "path": "/media/tempo-band-high.webp",
+        "width": 960,
+        "height": 600,
+        "bytes": 5504,
+        "mime_type": "image/webp"
+      },
+      "low": {
+        "path": "/media/tempo-band-low.webp",
+        "width": 240,
+        "height": 150,
+        "bytes": 610,
+        "mime_type": "image/webp"
+      }
+    },
+    {
+      "id": "detail",
+      "label": "Detail crop",
+      "high": {
+        "path": "/media/tempo-band-detail-high.webp",
+        "width": 720,
+        "height": 450,
+        "bytes": 4824,
+        "mime_type": "image/webp"
+      },
+      "low": {
+        "path": "/media/tempo-band-detail-low.webp",
+        "width": 180,
+        "height": 112,
+        "bytes": 566,
+        "mime_type": "image/webp"
+      }
+    }
+  ],
+  "tempo-watch": [
+    {
+      "id": "overview",
+      "label": "Overview",
+      "high": {
+        "path": "/media/tempo-watch-high.webp",
+        "width": 960,
+        "height": 600,
+        "bytes": 6072,
+        "mime_type": "image/webp"
+      },
+      "low": {
+        "path": "/media/tempo-watch-low.webp",
+        "width": 240,
+        "height": 150,
+        "bytes": 728,
+        "mime_type": "image/webp"
+      }
+    },
+    {
+      "id": "detail",
+      "label": "Detail crop",
+      "high": {
+        "path": "/media/tempo-watch-detail-high.webp",
+        "width": 720,
+        "height": 450,
+        "bytes": 5352,
+        "mime_type": "image/webp"
+      },
+      "low": {
+        "path": "/media/tempo-watch-detail-low.webp",
+        "width": 180,
+        "height": 112,
+        "bytes": 718,
+        "mime_type": "image/webp"
+      }
+    }
+  ],
+  "summit-watch": [
+    {
+      "id": "overview",
+      "label": "Overview",
+      "high": {
+        "path": "/media/summit-watch-high.webp",
+        "width": 960,
+        "height": 600,
+        "bytes": 7856,
+        "mime_type": "image/webp"
+      },
+      "low": {
+        "path": "/media/summit-watch-low.webp",
+        "width": 240,
+        "height": 150,
+        "bytes": 788,
+        "mime_type": "image/webp"
+      }
+    },
+    {
+      "id": "detail",
+      "label": "Detail crop",
+      "high": {
+        "path": "/media/summit-watch-detail-high.webp",
+        "width": 720,
+        "height": 450,
+        "bytes": 7638,
+        "mime_type": "image/webp"
+      },
+      "low": {
+        "path": "/media/summit-watch-detail-low.webp",
+        "width": 180,
+        "height": 112,
+        "bytes": 750,
+        "mime_type": "image/webp"
+      }
+    }
+  ],
+  "home-sensor": [
+    {
+      "id": "overview",
+      "label": "Overview",
+      "high": {
+        "path": "/media/home-sensor-high.webp",
+        "width": 960,
+        "height": 600,
+        "bytes": 4882,
+        "mime_type": "image/webp"
+      },
+      "low": {
+        "path": "/media/home-sensor-low.webp",
+        "width": 240,
+        "height": 150,
+        "bytes": 644,
+        "mime_type": "image/webp"
+      }
+    },
+    {
+      "id": "detail",
+      "label": "Detail crop",
+      "high": {
+        "path": "/media/home-sensor-detail-high.webp",
+        "width": 720,
+        "height": 450,
+        "bytes": 4022,
+        "mime_type": "image/webp"
+      },
+      "low": {
+        "path": "/media/home-sensor-detail-low.webp",
+        "width": 180,
+        "height": 112,
+        "bytes": 630,
+        "mime_type": "image/webp"
+      }
+    }
+  ]
+}

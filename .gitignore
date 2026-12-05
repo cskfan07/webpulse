@@ -8,3 +8,17 @@ __pycache__/
 .env.local
 *.sqlite3
 coverage/
+dist-tests/
+benchmark-results/
+
+dist-video-benchmark/
+
+# Operator-uploaded public media (backup with the database).
+backend/media/upload-*.webp
+
+backend/media/video/upload-*/
+/backend/.env
+
+# Temporary FFmpeg output
+/backend/init.mp4
+/backend/seg-*.m4s

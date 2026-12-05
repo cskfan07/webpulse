@@ -1,0 +1,21 @@
+.account-page { padding: 24px 0 60px; min-height: 460px; }
+.account-page > .text-link { display: inline-block; margin-bottom: 28px; }
+.account-signin { display: grid; grid-template-columns: minmax(0, 440px) minmax(0, 1fr); background: var(--surface); border: 1px solid var(--border); }
+.account-signin > .account-form { padding: clamp(24px, 5vw, 56px); }
+.account-signin aside { display: flex; flex-direction: column; justify-content: end; padding: clamp(28px, 6vw, 76px); background: #193d38; color: #f6f5f0; gap: 16px; min-height: 300px; }
+.account-signin aside .eyebrow { color: #e7d2aa; }
+.account-signin aside h2 { font-size: clamp(2rem, 5vw, 4rem); }
+.account-form { display: grid; gap: 15px; align-content: start; }
+.account-form h1, .account-heading h1 { font-size: clamp(1.9rem, 4vw, 3rem); letter-spacing: -.05em; }
+.account-form label { display: grid; gap: 6px; font-size: .85rem; font-weight: 600; }
+.account-form input { width: 100%; border: 1px solid #b9c6bf; background: white; color: var(--ink); padding: 11px 12px; border-radius: 3px; }
+.account-form input[readonly] { background: #f3f5f2; }
+.account-primary { background: var(--accent); color: white; padding: 12px 20px; border: 0; border-radius: 3px; font-weight: 650; }
+.account-primary:disabled { opacity: .55; cursor: wait; }
+.account-error { color: #9a3027; font-size: .85rem; }
+.account-heading { display: flex; justify-content: space-between; align-items: center; gap: 14px; margin-bottom: 28px; }
+.account-columns { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 36px; }
+.account-section { border-top: 1px solid var(--border); padding-top: 20px; display: grid; gap: 20px; align-content: start; }
+.address-row { border-bottom: 1px solid var(--border); padding-bottom: 14px; display: flex; justify-content: space-between; align-items: start; gap: 14px; overflow-wrap: anywhere; }
+.address-row p { color: var(--muted); font-size: .9rem; margin-top: 4px; }
+@media (max-width: 720px) { .account-signin, .account-columns { grid-template-columns: 1fr; } .account-signin aside { min-height: 180px; } }

@@ -1,0 +1,38 @@
+.shopping-page { max-width: 1100px; margin: 12px auto 60px; }
+.shopping-heading { margin: 30px 0 24px; }
+.shopping-heading h1 { font-size: clamp(2rem, 4vw, 3.2rem); letter-spacing: -.055em; margin-top: 6px; }
+.shopping-layout { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(250px, 1fr); gap: 38px; align-items: start; }
+.bag-items { border-top: 1px solid var(--border); }
+.bag-line { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 22px; padding: 22px 0; border-bottom: 1px solid var(--border); }
+.bag-name { font-weight: 700; display: inline-block; margin-bottom: 5px; }
+.bag-line-end { display: grid; gap: 8px; text-align: right; }
+.quantity-control { display: flex; align-items: center; border: 1px solid var(--border); background: var(--surface); }
+.quantity-control button { border: 0; background: transparent; width: 34px; min-height: 40px; color: var(--ink); }
+.quantity-control span { padding: 0 6px; font-variant-numeric: tabular-nums; }
+.checkout-summary, .order-confirmation { background: var(--surface); border: 1px solid var(--border); padding: clamp(18px, 3vw, 30px); }
+.checkout-summary h2 { margin: 8px 0 18px; }
+.summary-row { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; }
+.summary-total { border-top: 1px solid var(--border); font-size: 1.2rem; margin-bottom: 15px; }
+.checkout-address { display: grid; gap: 8px; margin: 12px 0; font-weight: 600; font-size: .9rem; }
+.checkout-address select { width: 100%; min-width: 0; padding: 12px; background: white; color: var(--ink); border: 1px solid var(--border); }
+.shopping-primary { display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--accent); border-radius: 3px; padding: 13px 20px; min-height: 45px; background: var(--accent); color: white; font-weight: 700; }
+.shopping-primary:disabled, .quantity-control button:disabled, .text-link:disabled { opacity: .5; cursor: not-allowed; }
+.checkout-summary .shopping-primary { width: 100%; margin-top: 14px; }
+.checkout-summary .text-link { display: inline-block; margin: 10px 0; }
+.shopping-error { color: #9d3627; font-size: .88rem; margin: 12px 0; }
+.purchase-actions { margin: 20px 0 12px; display: grid; gap: 8px; }
+.purchase-actions p { font-size: .85rem; }
+.order-confirmation { display: grid; justify-items: start; gap: 14px; }
+.order-history { padding: 22px 0; border-top: 1px solid var(--border); }
+.order-heading { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; justify-content: space-between; margin-bottom: 12px; }
+.order-heading h2 { font-size: 1.25rem; }
+.order-history .muted { margin-top: 10px; }
+@media (max-width: 760px) { .shopping-layout { grid-template-columns: 1fr; gap: 24px; } .bag-line { gap: 12px; } }
+@media (max-width: 420px) { .bag-line { grid-template-columns: 1fr auto; } .bag-line-end { grid-column: 1 / -1; display: flex; justify-content: space-between; } }
+
+/* Explicit SVG bounds keep inline status icons small even in grid containers. */
+.purchase-actions .saved-sync-line { display: flex; align-items: center; gap: .4rem; }
+.saved-sync-line > svg.saved-sync-icon { display: block; width: 18px; height: 18px; max-width: 18px; max-height: 18px; flex: 0 0 18px; }
+.bag-sync-toast { position: fixed; inset-block-start: 16px; inset-inline-end: 16px; z-index: 40; display: flex; align-items: center; gap: 10px; max-width: calc(100vw - 32px); padding: 10px 12px; border: 1px solid #dce4de; border-radius: 8px; background: #fff; color: #176353; box-shadow: 0 4px 18px #20353218; font-size: .875rem; }
+.bag-sync-toast > svg { width: 18px; height: 18px; flex: 0 0 18px; }
+.bag-sync-toast-close { border: 0; background: transparent; color: inherit; font-size: 1.25rem; line-height: 1; padding: 4px 6px; }

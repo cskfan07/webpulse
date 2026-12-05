@@ -1,4 +1,4 @@
-from sqlalchemy import Boolean, CheckConstraint, ForeignKey, Integer, String, Text, true
+from sqlalchemy import Boolean, CheckConstraint, ForeignKey, Integer, JSON, String, Text, true
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from app.database.base import Base
 from app.modules.categories.models import Category
@@ -19,3 +19,13 @@ class ProductRecord(Base):
     is_active: Mapped[bool] = mapped_column(Boolean, default=True, server_default=true())
 
     category: Mapped[Category] = relationship()
+    presentation: Mapped["ProductPresentation | None"] = relationship(uselist=False)
+
+
+class ProductPresentation(Base):
+    """Overrides for operator-managed gallery and specifications; demo defaults stay intact."""
+    __tablename__ = 'product_presentations'
+    product_id: Mapped[str] = mapped_column(ForeignKey('products.id'), primary_key=True)
+    media: Mapped[list | None] = mapped_column(JSON, nullable=True)
+    specifications: Mapped[list | None] = mapped_column(JSON, nullable=True)
+    video: Mapped[dict | list | None] = mapped_column(JSON, nullable=True)

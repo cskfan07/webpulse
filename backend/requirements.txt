@@ -3,3 +3,6 @@ uvicorn==0.48.0
 SQLAlchemy==2.0.50
 alembic==1.18.4
 psycopg[binary]>=3.2,<4
+Pillow==12.3.0
+python-multipart==0.0.29
+boto3>=1.36,<2

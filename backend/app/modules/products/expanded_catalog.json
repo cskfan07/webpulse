@@ -1,0 +1,462 @@
+{
+  "categories": {
+    "laptops": "Laptops",
+    "audio": "Audio",
+    "displays": "Displays",
+    "accessories": "Accessories",
+    "phones": "Smartphones",
+    "gaming": "Gaming",
+    "cameras": "Cameras",
+    "wearables": "Smart devices"
+  },
+  "products": [
+    {
+      "id": "fieldbook-air",
+      "name": "FieldBook Air",
+      "category_id": "laptops",
+      "description": "Lightweight 13-inch notebook for everyday study.",
+      "price_inr": 42999,
+      "stock": 18,
+      "shape": "laptop",
+      "color": "#8faaa8",
+      "specifications": {
+        "Display": "13.3-inch IPS",
+        "Memory": "8 GB",
+        "Storage": "256 GB SSD",
+        "Weight": "1.25 kg"
+      }
+    },
+    {
+      "id": "forge-15",
+      "name": "Forge 15",
+      "category_id": "laptops",
+      "description": "15-inch performance notebook with dedicated graphics.",
+      "price_inr": 74999,
+      "stock": 12,
+      "shape": "laptop",
+      "color": "#c38d6e",
+      "specifications": {
+        "Display": "15.6-inch 144 Hz",
+        "Memory": "16 GB",
+        "Storage": "512 GB SSD",
+        "Graphics": "Dedicated 4 GB"
+      }
+    },
+    {
+      "id": "studio-16",
+      "name": "Studio 16",
+      "category_id": "laptops",
+      "description": "Large-screen notebook for creative projects.",
+      "price_inr": 89999,
+      "stock": 8,
+      "shape": "laptop",
+      "color": "#8294b5",
+      "specifications": {
+        "Display": "16-inch 2560 × 1600",
+        "Memory": "32 GB",
+        "Storage": "1 TB SSD",
+        "Ports": "USB-C and HDMI"
+      }
+    },
+    {
+      "id": "echo-buds",
+      "name": "Echo Buds",
+      "category_id": "audio",
+      "description": "Compact earbuds with pocket charging case.",
+      "price_inr": 2299,
+      "stock": 30,
+      "shape": "buds",
+      "color": "#8b9e8a",
+      "specifications": {
+        "Fit": "In-ear",
+        "Connectivity": "Bluetooth 5.3",
+        "Case capacity": "24 hours total",
+        "Charging": "USB-C"
+      }
+    },
+    {
+      "id": "room-speaker",
+      "name": "Room Speaker",
+      "category_id": "audio",
+      "description": "Portable speaker with woven grille.",
+      "price_inr": 4499,
+      "stock": 15,
+      "shape": "speaker",
+      "color": "#be9776",
+      "specifications": {
+        "Output": "20 W",
+        "Connectivity": "Bluetooth / AUX",
+        "Battery": "12 hours",
+        "Protection": "IPX5"
+      }
+    },
+    {
+      "id": "studio-headset",
+      "name": "Studio Headset",
+      "category_id": "audio",
+      "description": "Closed-back wired headset for focused listening.",
+      "price_inr": 5999,
+      "stock": 0,
+      "shape": "headset",
+      "color": "#8095a6",
+      "specifications": {
+        "Fit": "Over-ear",
+        "Driver": "50 mm",
+        "Connection": "3.5 mm",
+        "Cable": "Detachable 2 m"
+      }
+    },
+    {
+      "id": "frame-24",
+      "name": "Frame 24",
+      "category_id": "displays",
+      "description": "Compact full-HD display for a desk setup.",
+      "price_inr": 8999,
+      "stock": 24,
+      "shape": "monitor",
+      "color": "#a5b4a2",
+      "specifications": {
+        "Panel": "24-inch IPS",
+        "Resolution": "1920 × 1080",
+        "Refresh": "75 Hz",
+        "Inputs": "HDMI / VGA"
+      }
+    },
+    {
+      "id": "arc-32",
+      "name": "Arc 32",
+      "category_id": "displays",
+      "description": "Wide curved screen for immersive gaming.",
+      "price_inr": 24999,
+      "stock": 7,
+      "shape": "monitor",
+      "color": "#a88a9f",
+      "specifications": {
+        "Panel": "32-inch VA",
+        "Resolution": "2560 × 1440",
+        "Refresh": "165 Hz",
+        "Curve": "1500R"
+      }
+    },
+    {
+      "id": "canvas-28",
+      "name": "Canvas 28",
+      "category_id": "displays",
+      "description": "High-resolution display for design work.",
+      "price_inr": 31999,
+      "stock": 10,
+      "shape": "monitor",
+      "color": "#9dabbc",
+      "specifications": {
+        "Panel": "28-inch IPS",
+        "Resolution": "3840 × 2160",
+        "Refresh": "60 Hz",
+        "Inputs": "USB-C / HDMI"
+      }
+    },
+    {
+      "id": "glide-mouse",
+      "name": "Glide Mouse",
+      "category_id": "accessories",
+      "description": "Compact ergonomic mouse for daily work.",
+      "price_inr": 999,
+      "stock": 40,
+      "shape": "mouse",
+      "color": "#9fa8a1",
+      "specifications": {
+        "Sensor": "Optical 1600 DPI",
+        "Buttons": "5",
+        "Connection": "USB receiver",
+        "Power": "AA battery"
+      }
+    },
+    {
+      "id": "link-hub",
+      "name": "Link Hub",
+      "category_id": "accessories",
+      "description": "Seven-port USB-C desk expansion hub.",
+      "price_inr": 2499,
+      "stock": 22,
+      "shape": "hub",
+      "color": "#9aa9b5",
+      "specifications": {
+        "Ports": "7",
+        "Video": "HDMI 4K at 30 Hz",
+        "Power input": "USB-C PD 65 W",
+        "Cable": "Integrated"
+      }
+    },
+    {
+      "id": "vault-ssd",
+      "name": "Vault SSD",
+      "category_id": "accessories",
+      "description": "Pocket-size external solid-state storage.",
+      "price_inr": 6499,
+      "stock": 18,
+      "shape": "ssd",
+      "color": "#bda48c",
+      "specifications": {
+        "Capacity": "1 TB",
+        "Interface": "USB 3.2 Gen 2",
+        "Connector": "USB-C",
+        "Housing": "Aluminium"
+      }
+    },
+    {
+      "id": "orbit-lite",
+      "name": "Orbit Lite",
+      "category_id": "phones",
+      "description": "Everyday smartphone with a clear full-HD display.",
+      "price_inr": 12999,
+      "stock": 25,
+      "shape": "phone",
+      "color": "#a8bdb1",
+      "specifications": {
+        "Display": "6.5-inch LCD",
+        "Memory": "6 GB",
+        "Storage": "128 GB",
+        "Battery": "5000 mAh"
+      }
+    },
+    {
+      "id": "orbit-plus",
+      "name": "Orbit Plus",
+      "category_id": "phones",
+      "description": "Slim smartphone with a bright OLED screen.",
+      "price_inr": 22999,
+      "stock": 20,
+      "shape": "phone",
+      "color": "#b5a5c6",
+      "specifications": {
+        "Display": "6.6-inch OLED",
+        "Memory": "8 GB",
+        "Storage": "128 GB",
+        "Battery": "4800 mAh"
+      }
+    },
+    {
+      "id": "orbit-pro",
+      "name": "Orbit Pro",
+      "category_id": "phones",
+      "description": "Performance smartphone with versatile cameras.",
+      "price_inr": 44999,
+      "stock": 12,
+      "shape": "phone",
+      "color": "#819aaf",
+      "specifications": {
+        "Display": "6.7-inch OLED 120 Hz",
+        "Memory": "12 GB",
+        "Storage": "256 GB",
+        "Camera": "50 MP main"
+      }
+    },
+    {
+      "id": "orbit-mini",
+      "name": "Orbit Mini",
+      "category_id": "phones",
+      "description": "Compact smartphone designed for one-hand use.",
+      "price_inr": 18999,
+      "stock": 0,
+      "shape": "phone",
+      "color": "#cd9f83",
+      "specifications": {
+        "Display": "5.8-inch OLED",
+        "Memory": "8 GB",
+        "Storage": "128 GB",
+        "Battery": "3900 mAh"
+      }
+    },
+    {
+      "id": "drift-pad",
+      "name": "Drift Pad",
+      "category_id": "gaming",
+      "description": "Dual-stick game controller with textured grips.",
+      "price_inr": 2499,
+      "stock": 25,
+      "shape": "controller",
+      "color": "#a4b6ac",
+      "specifications": {
+        "Connection": "USB-C / Bluetooth",
+        "Controls": "Dual analogue sticks",
+        "Power": "Rechargeable",
+        "Compatibility": "PC / Android"
+      }
+    },
+    {
+      "id": "rally-pad",
+      "name": "Rally Pad",
+      "category_id": "gaming",
+      "description": "Performance controller with rear buttons.",
+      "price_inr": 3999,
+      "stock": 16,
+      "shape": "controller",
+      "color": "#b78b7b",
+      "specifications": {
+        "Connection": "USB-C",
+        "Controls": "Hall-effect sticks",
+        "Rear buttons": "2",
+        "Cable": "2 m"
+      }
+    },
+    {
+      "id": "raid-headset",
+      "name": "Raid Headset",
+      "category_id": "gaming",
+      "description": "Gaming headset with a detachable microphone.",
+      "price_inr": 2999,
+      "stock": 20,
+      "shape": "headset",
+      "color": "#ab8ca0",
+      "specifications": {
+        "Driver": "50 mm",
+        "Connection": "3.5 mm",
+        "Mic": "Detachable boom",
+        "Fit": "Over-ear"
+      }
+    },
+    {
+      "id": "strike-board",
+      "name": "Strike Board",
+      "category_id": "gaming",
+      "description": "Tenkeyless keyboard with tactile switches.",
+      "price_inr": 4999,
+      "stock": 14,
+      "shape": "keyboard",
+      "color": "#849cb6",
+      "specifications": {
+        "Layout": "87 keys",
+        "Switches": "Tactile mechanical",
+        "Connection": "USB-C",
+        "Lighting": "White backlight"
+      }
+    },
+    {
+      "id": "trail-action",
+      "name": "Trail Action",
+      "category_id": "cameras",
+      "description": "Small action camera for outdoor recording.",
+      "price_inr": 9999,
+      "stock": 15,
+      "shape": "action",
+      "color": "#a5b4a0",
+      "specifications": {
+        "Video": "4K at 30 fps",
+        "Display": "2-inch rear LCD",
+        "Storage": "microSD",
+        "Protection": "Housing included"
+      }
+    },
+    {
+      "id": "vista-compact",
+      "name": "Vista Compact",
+      "category_id": "cameras",
+      "description": "Compact camera with an optical zoom lens.",
+      "price_inr": 17999,
+      "stock": 10,
+      "shape": "camera",
+      "color": "#be9e81",
+      "specifications": {
+        "Sensor": "20 MP",
+        "Lens": "5× optical zoom",
+        "Video": "1080p",
+        "Storage": "SD card"
+      }
+    },
+    {
+      "id": "vista-mirror",
+      "name": "Vista Mirror",
+      "category_id": "cameras",
+      "description": "Interchangeable-lens camera for creative work.",
+      "price_inr": 54999,
+      "stock": 6,
+      "shape": "camera",
+      "color": "#8497b1",
+      "specifications": {
+        "Sensor": "24 MP APS-C",
+        "Lens mount": "Interchangeable",
+        "Video": "4K at 30 fps",
+        "Kit lens": "18–55 mm"
+      }
+    },
+    {
+      "id": "focus-webcam",
+      "name": "Focus Webcam",
+      "category_id": "cameras",
+      "description": "Desktop webcam for video calls and study.",
+      "price_inr": 3499,
+      "stock": 26,
+      "shape": "webcam",
+      "color": "#ad9cb5",
+      "specifications": {
+        "Video": "1080p at 30 fps",
+        "Focus": "Autofocus",
+        "Connection": "USB-A",
+        "Mount": "Adjustable clip"
+      }
+    },
+    {
+      "id": "tempo-band",
+      "name": "Tempo Band",
+      "category_id": "wearables",
+      "description": "Slim activity band for daily tracking.",
+      "price_inr": 1999,
+      "stock": 35,
+      "shape": "band",
+      "color": "#a4b6a0",
+      "specifications": {
+        "Display": "1.1-inch OLED",
+        "Battery": "10 days nominal",
+        "Sensors": "Motion / optical HR",
+        "Connection": "Bluetooth"
+      }
+    },
+    {
+      "id": "tempo-watch",
+      "name": "Tempo Watch",
+      "category_id": "wearables",
+      "description": "Everyday smartwatch with a square display.",
+      "price_inr": 4999,
+      "stock": 20,
+      "shape": "watch",
+      "color": "#b99e83",
+      "specifications": {
+        "Display": "1.7-inch LCD",
+        "Battery": "7 days nominal",
+        "Protection": "IP68",
+        "Connection": "Bluetooth"
+      }
+    },
+    {
+      "id": "summit-watch",
+      "name": "Summit Watch",
+      "category_id": "wearables",
+      "description": "Round outdoor smartwatch with GPS.",
+      "price_inr": 8999,
+      "stock": 12,
+      "shape": "watch",
+      "color": "#849cae",
+      "specifications": {
+        "Display": "1.4-inch AMOLED",
+        "Battery": "10 days nominal",
+        "Navigation": "GPS",
+        "Protection": "5 ATM"
+      }
+    },
+    {
+      "id": "home-sensor",
+      "name": "Home Sensor",
+      "category_id": "wearables",
+      "description": "Small room temperature and humidity sensor.",
+      "price_inr": 1499,
+      "stock": 18,
+      "shape": "sensor",
+      "color": "#b0a1bf",
+      "specifications": {
+        "Sensors": "Temperature / humidity",
+        "Display": "LCD",
+        "Connection": "Bluetooth",
+        "Power": "Coin cell"
+      }
+    }
+  ]
+}

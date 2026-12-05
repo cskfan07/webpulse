@@ -1,0 +1,22 @@
+.hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 24px; align-items: center; min-height: 340px; padding: 42px 48px; border-radius: 4px; background: #193d38; color: #fff; overflow: hidden; }
+.hero-label { display: inline-block; font-size: .72rem; font-weight: 750; letter-spacing: .15em; color: #e7d2aa; }
+.hero h1 { font-size: clamp(2.4rem, 5vw, 4.25rem); letter-spacing: -.065em; line-height: 1.04; margin-block: 12px 16px; }
+.hero p { max-width: 480px; color: #d8e6df; font-size: .98rem; line-height: 1.65; }
+.hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 18px; margin-top: 24px; }
+.primary-button { display: inline-flex; gap: 16px; align-items: center; background: #e7d2aa; color: #203532; border-radius: 9px; padding: 13px 18px; font-weight: 750; font-size: .9rem; }
+.primary-button:hover { background: #f2e1c2; }
+.hero-secondary { font-size: .85rem; font-weight: 650; text-decoration: underline; text-underline-offset: 4px; }
+.hero-note { display: block; margin-top: 18px; color: #b9d3c8; font-size: .75rem; }
+.hero-visual { display: grid; place-items: center; min-width: 0; }
+.hero-art { width: 100%; max-width: 460px; height: auto; }
+.hero-visual-label { font-size: .68rem; font-weight: 700; letter-spacing: .2em; color: #b9d3c8; }
+.benefits { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-block: 32px; }
+.benefit { display: flex; gap: 13px; align-items: flex-start; border: 1px solid var(--border); padding: 18px; border-radius: var(--radius); background: var(--surface); }
+.benefit:hover { border-color: var(--accent); }
+.benefit-mark { display: grid; place-items: center; flex: none; width: 36px; height: 36px; border-radius: 10px; color: var(--accent); background: #e7f0e9; font-size: 1.3rem; font-weight: 700; }
+.benefit h3 { font-size: .93rem; margin-bottom: 5px; }
+.benefit p, .footer p { color: var(--muted); font-size: .8rem; line-height: 1.55; }
+.footer { border-top: 1px solid var(--border); background: white; }
+.footer-inner { display: flex; flex-wrap: wrap; gap: 24px; justify-content: space-between; align-items: center; padding-block: 28px; }
+.footer .brand { font-size: 1.25rem; margin-bottom: 7px; }
+.footer nav { display: flex; flex-wrap: wrap; gap: 16px; font-size: .82rem; font-weight: 650; }

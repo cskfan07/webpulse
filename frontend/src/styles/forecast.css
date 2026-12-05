@@ -1,0 +1,23 @@
+.forecast-panel { margin: 14px 0; padding: 12px 0; border-block: 1px solid var(--border); }
+.forecast-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.forecast-heading h3 { font-size: .92rem; margin: 0; }
+.forecast-heading > span { font-size: .68rem; color: var(--muted); }
+.forecast-description, .forecast-warning { margin: 8px 0; font-size: .76rem; line-height: 1.5; }
+.forecast-description { color: var(--muted); }
+.forecast-warning { color: #89540e; font-weight: 650; }
+.forecast-chart { margin: 8px 0 12px; }
+.forecast-chart svg { display: block; width: 100%; height: auto; }
+.forecast-chart svg text { fill: #5b6b63; font-size: 9px; }
+.forecast-chart figcaption { display: flex; gap: 14px; font-size: .67rem; color: var(--muted); }
+.forecast-chart figcaption span::before { content: ''; display: inline-block; width: 13px; margin-right: 5px; vertical-align: middle; border-top: 2px solid #176353; }
+.forecast-chart figcaption .forecast-projected::before { border-top: 2px dashed #986019; }
+.forecast-horizons { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); }
+.forecast-horizons > div { display: grid; gap: 4px; padding: 3px 6px; border-left: 1px solid var(--border); }
+.forecast-horizons > div:first-child { border-left: 0; padding-left: 0; }
+.forecast-horizons span, .forecast-horizons small { font-size: .65rem; color: var(--muted); overflow-wrap: anywhere; }
+.forecast-horizons strong { font-size: .84rem; font-variant-numeric: tabular-nums; }
+.forecast-horizons .forecast-alert { color: #89540e; }
+.forecast-evaluation { margin-top: 10px; font-size: .73rem; }
+.forecast-evaluation summary { cursor: pointer; font-weight: 600; }
+.forecast-outcomes > div { display: grid; gap: 3px; padding: 7px 0; border-bottom: 1px solid var(--border); }
+.forecast-outcomes span { color: var(--muted); font-size: .68rem; }

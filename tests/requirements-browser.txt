@@ -1,0 +1,2 @@
+# Optional acceptance-only dependency; not required by production.
+playwright==1.57.0

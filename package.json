@@ -8,7 +8,7 @@
   "scripts": {
     "dev": "npm run dev -w @webpulse/storefront",
     "build": "npm run build -w @webpulse/core && npm run build -w @webpulse/storefront",
-    "test": "npm run test -w @webpulse/core"
+    "test": "npm run test -w @webpulse/core && npm run test -w @webpulse/storefront"
   },
   "engines": {
     "node": ">=20.19.0"

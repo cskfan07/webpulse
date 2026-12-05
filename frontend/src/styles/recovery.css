@@ -1,0 +1,5 @@
+.bag-recovery { border-left: 3px solid #8c774e; background: #f3f0e7; color: #26352d; padding: 1rem 1.2rem; margin: 0 0 1.4rem; }
+.bag-recovery h2 { margin: .35rem 0; font-size: 1.1rem; }
+.bag-recovery p { margin: .45rem 0; }
+.bag-recovery ul { padding-left: 1.2rem; font-size: .9rem; }
+.bag-recovery-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-top: .7rem; }

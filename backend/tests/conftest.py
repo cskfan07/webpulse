@@ -10,6 +10,7 @@ from app.database.session import engine_for
 @pytest.fixture(autouse=True)
 def isolated_database(tmp_path, monkeypatch):
     """Never run API tests against a developer's configured database."""
+    monkeypatch.setenv("WEBPULSE_MEDIA_STORAGE", "local")
     url = URL.create("sqlite", database=str(tmp_path / "test.sqlite3")).render_as_string(hide_password=False)
     monkeypatch.setenv("WEBPULSE_DATABASE_URL", url)
     config = Config(str(Path(__file__).resolve().parents[1] / "alembic.ini"))

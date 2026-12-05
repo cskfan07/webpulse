@@ -1,0 +1,16 @@
+.git
+**/.git
+**/.env
+**/.env.*
+**/node_modules
+**/.venv
+**/__pycache__
+**/.pytest_cache
+**/*.sqlite3*
+**/*.pyc
+**/dist
+**/dist-tests
+**/dist-video-benchmark
+benchmark-results
+backend/media/upload-*.webp
+backend/media/video/upload-*

@@ -1,4 +1,4 @@
-from sqlalchemy import CheckConstraint, ForeignKey, Integer, String, UniqueConstraint
+from sqlalchemy import CheckConstraint, ForeignKey, Integer, String, UniqueConstraint, JSON
 from sqlalchemy.orm import Mapped, mapped_column
 from app.database.base import Base
 
@@ -15,6 +15,8 @@ class Order(Base):
     idempotency_key: Mapped[str] = mapped_column(String(128))
     status: Mapped[str] = mapped_column(String(32), default="pending", server_default="pending")
     total_inr: Mapped[int] = mapped_column(Integer)
+    checkout_fingerprint: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    delivery_address: Mapped[dict[str, str] | None] = mapped_column(JSON, nullable=True)
 
 
 class OrderItem(Base):

@@ -1,0 +1,7 @@
+.prefetch-status { border-top: 1px solid var(--border); padding-top: 13px; margin-top: 16px; }
+.prefetch-status h3 { font-size: .88rem; margin: 0 0 8px; }
+.prefetch-status p { font-size: .72rem; line-height: 1.5; color: var(--muted); margin: 8px 0; }
+.prefetch-status dl { margin: 0; }
+.prefetch-status dl > div { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--border); font-size: .72rem; }
+.prefetch-status dt { color: var(--muted); }
+.prefetch-status dd { margin: 0; font-weight: 650; text-align: right; overflow-wrap: anywhere; min-width: 0; }

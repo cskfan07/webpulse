@@ -1,3 +1,6 @@
+import type { ConnectivityForecast, ForecastEvaluation } from './forecast.js';
+import type { NetworkSignals } from './network.js';
+
 export type NetworkState = 'warming-up' | 'healthy' | 'degrading' | 'offline';
 export type ImageQuality = 'high' | 'low';
 export interface NetworkSample {
@@ -21,7 +24,11 @@ export interface EngineSnapshot {
   optimizationEnabled: boolean;
   sampleCount: number;
   latestSample: NetworkSample | null;
+  signals: NetworkSignals;
   prediction: Prediction;
+  forecast: ConnectivityForecast;
+  forecastEvaluation: readonly ForecastEvaluation[];
+  recentSamples: readonly NetworkSample[];
   proposedStrategy: Strategy;
   effectiveStrategy: Strategy;
 }

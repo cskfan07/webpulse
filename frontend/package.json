@@ -5,8 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
-    "preview": "vite preview"
+    "build": "tsc --noEmit && vite build && node scripts/generate-service-worker.mjs",
+    "preview": "vite preview",
+    "lab": "node scripts/network-lab.mjs",
+    "benchmark": "npm run build -w @webpulse/core && tsc --target ES2022 --module ESNext --moduleResolution Bundler --strict --skipLibCheck --outDir dist-tests/benchmark src/features/products/catalogFilters.ts && node scripts/benchmark.mjs",
+    "test": "tsc --target ES2022 --module ESNext --moduleResolution Bundler --strict --skipLibCheck --outDir dist-tests src/features/account/accountActionPolicy.ts src/features/products/catalogFilters.ts src/features/products/mediaPolicy.ts src/features/products/galleryMedia.ts src/features/products/productDetailRequest.ts src/routes/productRoute.ts src/features/cache/cachePolicy.ts src/features/recovery/draftPolicy.ts src/features/recovery/draftStore.ts src/features/saved/savedPolicy.ts src/features/saved/savedStore.ts src/features/saved/savedApi.ts src/features/engine/monitorHistory.ts src/features/video/videoPolicy.ts src/features/video/videoManifest.ts src/features/video/videoMetrics.ts src/features/video/streamVideo.ts && node --test tests/*.test.mjs"
   },
   "dependencies": {
     "@webpulse/core": "0.1.0",
