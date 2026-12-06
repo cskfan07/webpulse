@@ -37,9 +37,17 @@ function Profile({ customer, onChange, onProfile, gate, visible }: { customer: C
 }
 
 export function AccountPage({ account, enabled, automatic, visible = true }: { account: ReturnType<typeof useAccount>; visible?: boolean; enabled: boolean; automatic: boolean }) {
+  // Keep the anonymous form mounted across transient session checks (including
+  // window focus after reading an OTP email). Only a real customer transition
+  // should discard the in-memory challenge. No credentials enter storage.
   return <section id="account" className="account-page" tabIndex={-1}>
     <a className="text-link" href="#catalog">← Back to collection</a>
-    {account.customer ? <>{!account.verified && <div className="catalog-refresh-notice" role="status">Previously verified account · Offline <button className="text-link" onClick={() => void account.refresh()}>Verify session</button></div>}<Profile key={account.customer.id} customer={account.customer} onChange={value => account.setCustomer(value, account.customer!.id)} onProfile={account.updateProfile} gate={{ verified: account.verified, enabled, automatic }} visible={visible}/></> : account.loading ? <p role="status">Checking your account…</p> : account.error ? <div role="alert"><p>{account.error}</p><button className="secondary-button" onClick={() => void account.refresh()}>Retry</button></div> : <div className="account-signin"><SignInForm onSuccess={account.setCustomer}/><aside><span className="eyebrow">PulseStore / Personal</span><h2>Make it yours.</h2><p>One place for your details and saved delivery addresses.</p></aside></div>}
+    {account.customer ? <>{!account.verified && <div className="catalog-refresh-notice" role="status">Previously verified account · Offline <button className="text-link" onClick={() => void account.refresh()}>Verify session</button></div>}<Profile key={account.customer.id} customer={account.customer} onChange={value => account.setCustomer(value, account.customer!.id)} onProfile={account.updateProfile} gate={{ verified: account.verified, enabled, automatic }} visible={visible}/></> : <>
+      {account.loading ? <p role="status">Checking your account…</p> : account.error ? <div role="alert"><p>{account.error}</p><button className="secondary-button" onClick={() => void account.refresh()}>Retry</button></div> : null}
+      <div hidden={account.loading || Boolean(account.error)}>
+        <div className="account-signin"><SignInForm onSuccess={account.setCustomer}/><aside><span className="eyebrow">PulseStore / Personal</span><h2>Make it yours.</h2><p>One place for your details and saved delivery addresses.</p></aside></div>
+      </div>
+    </>}
 
   </section>;
 }

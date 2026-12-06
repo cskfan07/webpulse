@@ -67,6 +67,67 @@ def private_get(context, path):
     return response.json()
 
 
+def otp_focus_checks(browser):
+    """Mock email delivery and Turnstile; exercise the real account UI lifecycle."""
+    context = browser.new_context(service_workers='block')
+    page = context.new_page()
+    challenge_id = 'browser-only-registration-challenge'
+    sent = []
+    verified = []
+    customer = {'id': 123, 'email': EMAIL, 'display_name': 'Browser Check'}
+    context.route('**/*', lambda route: route.continue_() if route.request.url.startswith((SITE+'/', API+'/')) else route.abort())
+    context.add_init_script("""window.turnstile = {
+        render: (element, options) => { queueMicrotask(() => options.callback('test-token')); return 'test-widget'; },
+        remove: () => {}
+    };""")
+    def session(route):
+        # Hold the response long enough for React to render the checking state.
+        time.sleep(.3)
+        route.fulfill(status=200 if verified else 401,
+                      json=customer if verified else {'detail': 'Sign in required'})
+    def register(route):
+        sent.append(route.request.post_data_json)
+        route.fulfill(status=202, json={'challenge_id': challenge_id, 'purpose': 'register', 'expires_in': 300})
+    def verify(route):
+        data = route.request.post_data_json
+        assert data['challenge_id'] == challenge_id
+        if data['code'] != '123456':
+            route.fulfill(status=400, json={'detail': 'Invalid code'})
+        else:
+            verified.append(True)
+            route.fulfill(status=200, json=customer)
+    context.route(SITE+'/api/account/me', session)
+    context.route(SITE+'/api/account/security-config', lambda route: route.fulfill(json={'enabled': True, 'site_key': 'test-key'}))
+    context.route(SITE+'/api/account/register', register)
+    context.route(SITE+'/api/account/verify', verify)
+    try:
+        page.goto(SITE+'/#account')
+        page.get_by_role('button', name='New here? Create an account').click()
+        page.get_by_label('Full name').fill('Browser Check')
+        page.get_by_label('Email address').fill(EMAIL)
+        page.get_by_label('Password', exact=True).fill(PASSWORD)
+        page.get_by_role('button', name='Create account', exact=True).click()
+        expect(page.get_by_role('heading', name='Check your email.')).to_be_visible()
+        expect(page.get_by_role('heading', name='Your details')).to_have_count(0)
+        code = page.get_by_label('Verification code')
+        code.fill('111111')
+        # Returning from a mail tab triggers the focus-driven session refresh.
+        with page.expect_response(lambda r: r.url == SITE+'/api/account/me' and r.status == 401):
+            page.evaluate("window.dispatchEvent(new Event('focus'))")
+        expect(code).to_be_visible()
+        expect(code).to_have_value('111111')
+        assert len(sent) == 1 and not verified
+        page.get_by_role('button', name='Verify code').click()
+        expect(page.get_by_role('alert')).to_have_text('Invalid code')
+        code.fill('123456')
+        page.get_by_role('button', name='Verify code').click()
+        expect(page.get_by_role('heading', name='Your details')).to_be_visible()
+        assert verified == [True]
+        print('PASS: OTP form and challenge survive guest session revalidation (mocked delivery)', flush=True)
+    finally:
+        context.close()
+
+
 def browser_checks(browser, expanded=False):
     catalog_count = 32 if expanded else 4
     context = browser.new_context(viewport={'width': 1280, 'height': 800}, reduced_motion='reduce')
@@ -485,6 +546,7 @@ def main():
                 with sync_playwright() as playwright:
                     browser = playwright.chromium.launch(executable_path=os.getenv('CHROMIUM_PATH') or None, headless=True)
                     try:
+                        otp_focus_checks(browser)
                         order = browser_checks(browser, expanded=expanded)
                     finally:
                         browser.close()

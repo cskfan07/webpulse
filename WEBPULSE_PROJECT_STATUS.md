@@ -263,3 +263,9 @@ Admin `/admin/orders` offers status filtering, paginated newest-first orders, ag
 New migration: `order_fulfillment`, following `authentication_hardening`. Test on isolated SQLite first. Never downgrade the new migration after COD orders exist; use a verified backup/recovery procedure instead. Do not point local testing at Neon. For hardened browser testing use the separate local database and development Turnstile configuration described in `docs/RELEASE_VERIFICATION.md`.
 
 Regression coverage: explicit payment selection, customer ownership, admin authorization/origin, fulfillment transitions, payment collection, cancellation inventory restoration, duplicate requests, legacy checkout replay and migration preservation. Run `python -m pytest tests/test_order_fulfillment.py tests/test_shopping.py tests/test_security_integration.py tests/test_database.py -q` from backend. The browser checkout runner now selects Place COD order and checks pending cash status. Browser and PostgreSQL concurrency acceptance remain separate release gates.
+
+## Authentication verification continuity
+
+- Keep the anonymous authentication form mounted during background session checks so returning from an OTP email tab does not discard a pending challenge.
+- The OTP remains server-verified; no password, code, or challenge is written to browser persistent storage. A reload or leaving the account page still clears the form.
+- Added a browser regression check with mocked delivery and bot verification. Live browser acceptance still required.
