@@ -82,10 +82,16 @@ def consume(key, maximum, seconds, *, window=None):
                                     expires_at=max(start + seconds, now + 1))
         stmt = stmt.on_conflict_do_update(index_elements=['key','window'],
             set_={'count': table.c.count + 1}, where=table.c.count < maximum)
-        result = db.execute(stmt)
+        # INSERT rowcount is not portable across drivers (including psycopg).
+        # RETURNING emits a row only when the atomic insert/update was accepted.
+        accepted_count = db.execute(stmt.returning(table.c.count)).scalar_one_or_none()
         db.commit()
-        if result.rowcount != 1:
-            audit('rate_limited')
+        if accepted_count is None:
+            category = ':'.join(key.split(':', 2)[:2])
+            safe_categories = {'customer:ip', 'customer:email', 'otp:ip',
+                               'admin:ip', 'admin:global', 'admin:totp',
+                               'mail:minute', 'mail:hour', 'mail:global'}
+            audit('rate_limited_' + (category.replace(':', '_') if category in safe_categories else 'other'))
             raise HTTPException(429, 'Too many attempts. Try again later.', headers={'Retry-After': str(max(1, start + seconds - now))})
 
 

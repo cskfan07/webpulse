@@ -198,3 +198,25 @@ def test_gmail_provider_response(monkeypatch, failure, caplog):
     assert len(calls) == (1 if failure in ('oauth_http','oauth_missing') else 2)
     for private in ('test-secret','test-refresh','test-access','123456',EMAIL):
         assert private not in caplog.text
+
+
+def test_counter_does_not_depend_on_insert_rowcount(hardened, monkeypatch, caplog):
+    from sqlalchemy.engine import CursorResult
+    # Reproduce drivers that report an unknown INSERT rowcount, even for a
+    # successful upsert. The returned row, not cursor metadata, is authoritative.
+    monkeypatch.setattr(CursorResult, 'rowcount', property(lambda self: -1))
+    key = 'customer:email:private-counter@example.com'
+    hardening.consume(key, 2, 900)
+    hardening.consume(key, 2, 900)
+    with pytest.raises(HTTPException) as error:
+        hardening.consume(key, 2, 900)
+    assert error.value.status_code == 429
+    assert int(error.value.headers['Retry-After']) > 0
+    assert 'auth_event=rate_limited_customer_email' in caplog.text
+    assert 'private-counter@example.com' not in caplog.text
+    # An independent email must still be accepted.
+    hardening.consume('customer:email:another@example.com', 2, 900)
+    from app.modules.accounts.models import SecurityCounter
+    with Session(engine_for(database_url())) as db:
+        counts = sorted(db.scalars(select(SecurityCounter.count)).all())
+    assert counts == [1, 2]
